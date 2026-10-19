@@ -24,3 +24,43 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* FullCalendar Customizations for Tailwind v4 */
+.fc {
+  --fc-today-bg-color: #fefce8;
+  --fc-border-color: #e2e8f0;
+}
+
+/* Target FullCalendar buttons explicitly with highest specificity */
+div.fc .fc-button-primary,
+.fc-theme-standard .fc-button-primary {
+  background-color: #101840 !important;
+  border-color: #101840 !important;
+  color: #ffffff !important;
+  text-transform: capitalize !important;
+  box-shadow: none !important;
+}
+
+div.fc .fc-button-primary:hover,
+.fc-theme-standard .fc-button-primary:hover {
+  background-color: #1d296b !important;
+  border-color: #1d296b !important;
+}
+
+div.fc .fc-button-primary:not(:disabled).fc-button-active, 
+div.fc .fc-button-primary:not(:disabled):active,
+.fc-theme-standard .fc-button-primary:not(:disabled).fc-button-active {
+  background-color: #fbbf24 !important; /* Gold active background */
+  border-color: #fbbf24 !important;
+  color: #101840 !important; /* Dark text for contrast */
+  font-weight: 700 !important;
+}
+
+/* Month and Year Title Text Color */
+div.fc .fc-toolbar-title {
+  color: #101840 !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  margin-left: 0.75rem !important;
+}
