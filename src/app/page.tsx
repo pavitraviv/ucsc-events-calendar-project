@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import dayGridPlugin from '@fullcalendar/react/daygrid'
 import classicThemePlugin from '@fullcalendar/react/themes/classic'
+import ProfileButton from '@/app/ProfileButton'
 
 // FullCalendar v7 CSS imports
 import '@fullcalendar/react/skeleton.css'
@@ -17,6 +18,7 @@ const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
 })
 
 export default function Home() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const calendarRef = useRef<any>(null)
   const [currentTitle, setCurrentTitle] = useState('October 2026')
   const [currentView, setCurrentView] = useState('dayGridMonth')
@@ -61,11 +63,7 @@ export default function Home() {
           UCSC Events Calendar
         </h1>
 
-        <button className="bg-slate-200 text-[#101840] rounded-full p-2 hover:bg-white transition">
-          <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-          </svg>
-        </button>
+        <ProfileButton />
       </header>
 
       {/* Main Content Area */}
