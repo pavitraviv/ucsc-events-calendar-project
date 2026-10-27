@@ -10,10 +10,18 @@ import '@fullcalendar/react/skeleton.css'
 import '@fullcalendar/react/themes/classic/theme.css'
 import '@fullcalendar/react/themes/classic/palette.css'
 
+// Leaflet Map import
+import "leaflet/dist/leaflet.css";
+
 // Dynamically import FullCalendar to prevent SSR hydration errors
 const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
   ssr: false,
   loading: () => <p className="text-slate-500 text-center py-12">Loading calendar...</p>,
+})
+
+// Dynamically import Leaflet map
+const MapView = dynamic(() => import("./map/mapView"), {
+   ssr: false 
 })
 
 export default function Home() {
@@ -142,6 +150,9 @@ export default function Home() {
               setCurrentTitle(dateInfo.view.title)
             }}
           />
+
+          {/* Leaflet Map Component*/}
+          <MapView />
 
           {/* Floating Action Button (+) */}
           <button className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
