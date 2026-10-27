@@ -22,7 +22,8 @@ const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
 
 // Dynamically import Leaflet map
 const MapView = dynamic(() => import("./map/mapView"), {
-   ssr: false 
+   ssr: false,
+   loading: () => <p className="text-slate-500 text-center py-12">Loading map...</p>
 })
 
 export default function Home() {
