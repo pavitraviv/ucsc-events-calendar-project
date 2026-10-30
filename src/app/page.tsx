@@ -7,6 +7,7 @@ import classicThemePlugin from '@fullcalendar/react/themes/classic'
 import ProfileButton from '@/app/ProfileButton'
 import { authClient } from '@/lib/auth-client'
 import RoleChooser from '@/app/RoleChooser'
+import EventForm, { type NewEvent } from '@/app/EventForm'
 
 // FullCalendar v7 CSS imports
 import '@fullcalendar/react/skeleton.css'
@@ -46,6 +47,12 @@ export default function Home() {
 
   const isPoster = session?.user.role === 'poster'
   const isPosting = isPoster && mode === 'posting'
+  const [showForm, setShowForm] = useState(false)
+
+  const handleSubmitEvent = async (event: NewEvent) => {
+    // TODO: database teammate connects this to the backend
+    console.log('New event submitted:', event)
+  }
 
   // Handlers to control the calendar programmatically from your custom buttons
   const handlePrev = () => {
@@ -185,9 +192,12 @@ export default function Home() {
 
           {/* Floating Action Button (+) */}
           {isPosting && (
-            <button className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
+            <button onClick={() => setShowForm(true)} aria-label="Add event" className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
               +
             </button>
+          )}
+          {isPoster && showForm && (
+            <EventForm onClose={() => setShowForm(false)} onSubmit={handleSubmitEvent} />
           )}
         </div>
       </main>
