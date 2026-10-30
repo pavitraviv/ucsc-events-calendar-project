@@ -1,10 +1,12 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import dayGridPlugin from '@fullcalendar/react/daygrid'
 import classicThemePlugin from '@fullcalendar/react/themes/classic'
 import ProfileButton from '@/app/ProfileButton'
+import { authClient } from '@/lib/auth-client'
+import RoleChooser from '@/app/RoleChooser'
 
 // FullCalendar v7 CSS imports
 import '@fullcalendar/react/skeleton.css'
@@ -22,6 +24,28 @@ export default function Home() {
   const calendarRef = useRef<any>(null)
   const [currentTitle, setCurrentTitle] = useState('October 2026')
   const [currentView, setCurrentView] = useState('dayGridMonth')
+
+  const { data: session } = authClient.useSession()
+  const [mode, setMode] = useState<'viewing' | 'posting'>('viewing')
+
+  // Restore the saved mode after the page loads
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('calendarMode')
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved === 'posting' || saved === 'viewing') setMode(saved)
+    } catch {}
+  }, [])
+
+  const changeMode = (m: 'viewing' | 'posting') => {
+    setMode(m)
+    try {
+      localStorage.setItem('calendarMode', m)
+    } catch {}
+  }
+
+  const isPoster = session?.user.role === 'poster'
+  const isPosting = isPoster && mode === 'posting'
 
   // Handlers to control the calendar programmatically from your custom buttons
   const handlePrev = () => {
@@ -51,6 +75,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
+      <RoleChooser />
       {/* Top Navigation Bar (UCSC Navy & Gold) */}
       <header className="bg-[#101840] text-white px-6 py-4 flex justify-between items-center shadow-md">
         <button className="text-amber-400 hover:opacity-80 focus:outline-none">
@@ -95,7 +120,24 @@ export default function Home() {
             </div>
 
             {/* Right Side: Search Bar + Month/Week Toggle Pill */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto justify-end">
+              <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto justify-end">
+                {isPoster && (
+                  <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-full w-full sm:w-auto justify-center">
+                    <button
+                      onClick={() => changeMode('viewing')}
+                      className={`px-4 py-1.5 rounded-full text-xs font-bold transition ${mode === 'viewing' ? 'bg-[#101840] text-amber-400 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+                    >
+                      Viewing
+                    </button>
+                    <button
+                      onClick={() => changeMode('posting')}
+                      className={`px-4 py-1.5 rounded-full text-xs font-bold transition ${mode === 'posting' ? 'bg-[#101840] text-amber-400 shadow' : 'text-slate-600 hover:text-slate-900'}`}
+                    >
+                      Posting
+                    </button>
+                  </div>
+                )}
+
               {/* Search Bar */}
               <div className="relative w-full sm:w-56">
                 <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
@@ -142,9 +184,11 @@ export default function Home() {
           />
 
           {/* Floating Action Button (+) */}
-          <button className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
-            +
-          </button>
+          {isPosting && (
+            <button className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
+              +
+            </button>
+          )}
         </div>
       </main>
     </div>
