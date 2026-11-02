@@ -49,8 +49,35 @@ export default function Home() {
   const isPosting = isPoster && mode === 'posting'
   const [showForm, setShowForm] = useState(false)
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [events, setEvents] = useState<any[]>([])
+
+  const loadEvents = async () => {
+    const res = await fetch('/api/events')
+    if (res.ok) setEvents(await res.json())
+  }
+
+  useEffect(() => {
+    loadEvents()
+  }, [])
+
   const handleSubmitEvent = async (event: NewEvent) => {
-    // TODO: database teammate connects this to the backend
+    const res = await fetch('/api/events', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+        title: event.title,
+        description: event.description,
+        location: event.location,
+        college: event.college,
+        event_type: event.eventType,
+        food: event.food,
+        start_time: new Date(`${event.date}T${event.startTime}`).toISOString(),
+        end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
+      }),
+    })
+    if (!res.ok) throw new Error('Failed to save event')
+    await loadEvents()
     console.log('New event submitted:', event)
   }
 
@@ -185,6 +212,17 @@ export default function Home() {
             initialView="dayGridMonth"
             headerToolbar={false}
             height="auto"
+            events={events.map((event) => ({
+              id: String(event.id),
+              title: event.title,
+              start: event.start_time,
+              end: event.end_time,
+              extendedProps: {
+                description: event.description,
+                location: event.location,
+                flyerUrl: event.flyer_url,
+              },
+            }))}
             datesSet={(dateInfo) => {
               setCurrentTitle(dateInfo.view.title)
             }}
