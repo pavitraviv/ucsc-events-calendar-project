@@ -12,11 +12,12 @@ export type NewEvent = {
   eventType: string
   description: string
   food: boolean
+  flyer: File | null
 }
 
 const emptyEvent: NewEvent = {
   title: '', date: '', startTime: '', endTime: '', location: '',
-  college: '', eventType: '', description: '', food: false,
+  college: '', eventType: '', description: '', food: false, flyer: null,
 }
 
 const colleges = ['Not college-specific', 'Cowell', 'Stevenson', 'Crown', 'Merrill', 'Porter',
@@ -33,8 +34,22 @@ export default function EventForm({ onClose, onSubmit }: Props) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
-  const update = (field: keyof NewEvent, value: string | boolean) =>
+  const update = (field: keyof NewEvent, value: string | boolean | File | null) =>
     setForm({ ...form, [field]: value })
+
+  const [preview, setPreview] = useState<string | null>(null)
+
+  const handleFlyer = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null
+    if (file && file.size > 5 * 1024 * 1024) {
+      setError('The flyer has to be smaller than 5 MB.')
+      e.target.value = ''
+      return
+    }
+    setError('')
+    update('flyer', file)
+    setPreview(file ? URL.createObjectURL(file) : null)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -119,7 +134,16 @@ export default function EventForm({ onClose, onSubmit }: Props) {
             <textarea id="description" rows={4} className={inputClass}
               value={form.description} onChange={(e) => update('description', e.target.value)} />
           </div>
-
+          <div>
+            <label htmlFor="flyer" className={labelClass}>Flyer (optional)</label>
+            <input id="flyer" type="file" accept="image/*" onChange={handleFlyer}
+              className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-[#101840] file:px-4 file:py-2 file:text-sm file:font-bold file:text-amber-400 hover:file:bg-[#1d296b]" />
+            {preview && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={preview} alt="Flyer preview"
+                className="mt-3 max-h-64 rounded-lg border border-slate-200" />
+            )}
+          </div>
           <label className="flex items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" checked={form.food}
               onChange={(e) => update('food', e.target.checked)} />
