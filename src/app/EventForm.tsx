@@ -1,0 +1,145 @@
+'use client'
+
+import { useState } from 'react'
+
+export type NewEvent = {
+  title: string
+  date: string
+  startTime: string
+  endTime: string
+  location: string
+  college: string
+  eventType: string
+  description: string
+  food: boolean
+}
+
+const emptyEvent: NewEvent = {
+  title: '', date: '', startTime: '', endTime: '', location: '',
+  college: '', eventType: '', description: '', food: false,
+}
+
+const colleges = ['Not college-specific', 'Cowell', 'Stevenson', 'Crown', 'Merrill', 'Porter',
+  'Kresge', 'Oakes', 'Rachel Carson', 'College Nine', 'John R. Lewis']
+const eventTypes = ['Social', 'Academic', 'Career', 'Club', 'Arts', 'Sports', 'Other']
+
+type Props = {
+  onClose: () => void
+  onSubmit: (event: NewEvent) => Promise<void>
+}
+
+export default function EventForm({ onClose, onSubmit }: Props) {
+  const [form, setForm] = useState<NewEvent>(emptyEvent)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  const update = (field: keyof NewEvent, value: string | boolean) =>
+    setForm({ ...form, [field]: value })
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (form.endTime <= form.startTime) {
+      setError('End time has to be after the start time.')
+      return
+    }
+    setSaving(true)
+    setError('')
+    try {
+      await onSubmit(form)
+      onClose()
+    } catch {
+      setError('Something went wrong saving the event. Please try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const inputClass =
+    'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#101840]'
+  const labelClass = 'block text-sm font-semibold text-[#101840] mb-1'
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
+      <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-8 shadow-2xl">
+        <h2 className="text-2xl font-bold text-[#101840] mb-6">Post an Event</h2>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div>
+            <label htmlFor="title" className={labelClass}>Event name</label>
+            <input id="title" required className={inputClass}
+              value={form.title} onChange={(e) => update('title', e.target.value)} />
+          </div>
+
+          <div>
+            <label htmlFor="date" className={labelClass}>Date</label>
+            <input id="date" type="date" required className={inputClass}
+              value={form.date} onChange={(e) => update('date', e.target.value)} />
+          </div>
+
+          <div className="flex gap-3">
+            <div className="flex-1">
+              <label htmlFor="startTime" className={labelClass}>Start time</label>
+              <input id="startTime" type="time" required className={inputClass}
+                value={form.startTime} onChange={(e) => update('startTime', e.target.value)} />
+            </div>
+            <div className="flex-1">
+              <label htmlFor="endTime" className={labelClass}>End time</label>
+              <input id="endTime" type="time" required className={inputClass}
+                value={form.endTime} onChange={(e) => update('endTime', e.target.value)} />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="location" className={labelClass}>Location</label>
+            <input id="location" required placeholder="e.g. Stevenson Event Center" className={inputClass}
+              value={form.location} onChange={(e) => update('location', e.target.value)} />
+          </div>
+
+          <div className="flex gap-3">
+            <div className="flex-1">
+              <label htmlFor="college" className={labelClass}>College</label>
+              <select id="college" required className={inputClass}
+                value={form.college} onChange={(e) => update('college', e.target.value)}>
+                <option value="">Choose one</option>
+                {colleges.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div className="flex-1">
+              <label htmlFor="eventType" className={labelClass}>Event type</label>
+              <select id="eventType" required className={inputClass}
+                value={form.eventType} onChange={(e) => update('eventType', e.target.value)}>
+                <option value="">Choose one</option>
+                {eventTypes.map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="description" className={labelClass}>Description</label>
+            <textarea id="description" rows={4} className={inputClass}
+              value={form.description} onChange={(e) => update('description', e.target.value)} />
+          </div>
+
+          <label className="flex items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked={form.food}
+              onChange={(e) => update('food', e.target.checked)} />
+            Food will be provided
+          </label>
+
+          {error && <p className="text-sm text-red-600">{error}</p>}
+
+          <div className="flex justify-end gap-3 pt-2">
+            <button type="button" onClick={onClose}
+              className="rounded-full px-5 py-2 text-sm font-bold text-slate-600 hover:text-slate-900">
+              Cancel
+            </button>
+            <button type="submit" disabled={saving}
+              className="rounded-full bg-[#101840] px-5 py-2 text-sm font-bold text-amber-400 hover:bg-[#1d296b] disabled:opacity-50">
+              {saving ? 'Posting...' : 'Post event'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}

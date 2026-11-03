@@ -1,8 +1,8 @@
 import { betterAuth } from 'better-auth'
-import Database from 'better-sqlite3'
+import { Pool } from 'pg'
 
 export const auth = betterAuth({
-  database: new Database('./sqlite.db'),
+  database: new Pool({ connectionString: process.env.DATABASE_URL }),
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
@@ -11,12 +11,27 @@ export const auth = betterAuth({
       prompt: 'select_account',
     },
   },
+  user: {
+    additionalFields: {
+      role: { type: 'string', required: false, input: true },
+    },
+  },
   databaseHooks: {
     user: {
       create: {
         before: async (user) => {
           if (!user.email.endsWith('@ucsc.edu')) return false
           return { data: user }
+        },
+      },
+      update: {
+        before: async (data) => {
+          const role = (data as { role?: string }).role
+          // only allow the two valid roles
+          if (role !== undefined && !['attendee', 'poster'].includes(role)) {
+            return false
+          }
+          return { data }
         },
       },
     },
