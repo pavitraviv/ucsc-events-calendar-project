@@ -8,6 +8,7 @@ import ProfileButton from '@/app/ProfileButton'
 import { authClient } from '@/lib/auth-client'
 import RoleChooser from '@/app/RoleChooser'
 import EventForm, { type NewEvent } from '@/app/EventForm'
+import EventDetails, { type CalendarEvent } from '@/app/EventDetails'
 
 // FullCalendar v7 CSS imports
 import '@fullcalendar/react/skeleton.css'
@@ -19,6 +20,15 @@ const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
   ssr: false,
   loading: () => <p className="text-slate-500 text-center py-12">Loading calendar...</p>,
 })
+
+const testEvent: CalendarEvent = {
+  id: 'local-test-event',
+  title: 'Test Event: Campus Game Night',
+  description: 'This is a test event for checking the details popup. Join other UCSC students for board games and snacks!',
+  location: 'Stevenson Event Center',
+  start_time: '2026-11-06T18:00:00-08:00',
+  end_time: '2026-11-06T20:00:00-08:00',
+}
 
 export default function Home() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,8 +59,9 @@ export default function Home() {
   const isPosting = isPoster && mode === 'posting'
   const [showForm, setShowForm] = useState(false)
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [events, setEvents] = useState<any[]>([])
+  const [events, setEvents] = useState<CalendarEvent[]>([])
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)
+  const calendarEvents = process.env.NODE_ENV === 'development' ? [...events, testEvent] : events
 
   const loadEvents = async () => {
     const res = await fetch('/api/events')
@@ -212,11 +223,16 @@ export default function Home() {
             initialView="dayGridMonth"
             headerToolbar={false}
             height="auto"
-            events={events.map((event) => ({
+            eventClick={(info) => {
+              info.jsEvent.preventDefault()
+              const event = calendarEvents.find((event) => String(event.id) === info.event.id)
+              if (event) setSelectedEvent(event)
+            }}
+            events={calendarEvents.map((event) => ({
               id: String(event.id),
               title: event.title,
               start: event.start_time,
-              end: event.end_time,
+              end: event.end_time ?? undefined,
               extendedProps: {
                 description: event.description,
                 location: event.location,
@@ -236,6 +252,9 @@ export default function Home() {
           )}
           {isPoster && showForm && (
             <EventForm onClose={() => setShowForm(false)} onSubmit={handleSubmitEvent} />
+          )}
+          {selectedEvent && (
+            <EventDetails event={selectedEvent} onClose={() => setSelectedEvent(null)} />
           )}
         </div>
       </main>

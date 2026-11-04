@@ -20,6 +20,35 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Event details
+
+Click an event in either the month or week calendar to see its title,
+description, location, date, and start/end times. Times use the UCSC campus
+time zone (America/Los_Angeles), including daylight saving time. Missing
+descriptions and locations display a placeholder.
+
+Close the popup using the close button, the Escape key, or by clicking the
+dimmed background. Keyboard focus stays inside the popup while it is open.
+
+To check this feature locally:
+
+During `npm run dev`, the main calendar includes "Test Event: Campus Game Night"
+on November 6, 2026, from 6–8 PM Pacific. You can click it even if the events API
+is unavailable. This sample is not saved to the database or shown in production.
+
+Without database or login settings, run `npm run dev` and open
+http://localhost:3000/preview. Click the sample event to try the same details
+popup used by the calendar. This preview page is only available in development;
+it does not load or save real events.
+
+To test with real calendar events:
+
+1. Run `npm ci` and configure the project's existing database/auth environment variables.
+2. Run `npm run dev` and open http://localhost:3000.
+3. Click an event in both Month and Week views and compare the details with the saved event.
+4. Check an event with no description, an event without an end time, and an event spanning midnight.
+5. Check the close button, Escape, background click, keyboard focus, and a narrow mobile viewport.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

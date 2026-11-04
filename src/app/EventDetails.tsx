@@ -1,0 +1,103 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+export type CalendarEvent = {
+  id: string | number
+  title: string
+  description: string | null
+  location: string | null
+  start_time: string
+  end_time: string | null
+  flyer_url?: string | null
+}
+
+type Props = {
+  event: CalendarEvent
+  onClose: () => void
+}
+
+function formatDateTime(value: string | null) {
+  if (!value) return 'Not provided.'
+
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return 'Not provided.'
+
+  return date.toLocaleString('en-US', {
+    timeZone: 'America/Los_Angeles',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZoneName: 'short',
+  })
+}
+
+export default function EventDetails({ event, onClose }: Props) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    const previousOverflow = document.body.style.overflow
+    dialog?.showModal()
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      dialog?.close()
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="event-details-title"
+      onClose={(closeEvent) => {
+        if (!closeEvent.currentTarget.open) onClose()
+      }}
+      onClick={(clickEvent) => {
+        if (clickEvent.target === clickEvent.currentTarget) {
+          clickEvent.currentTarget.close()
+        }
+      }}
+      className="m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-2xl border-0 bg-white p-0 text-slate-700 shadow-2xl backdrop:bg-black/50"
+    >
+      <div className="p-6 sm:p-8">
+        <div className="mb-6 flex items-start justify-between gap-4">
+          <h2 id="event-details-title" className="min-w-0 break-words text-2xl font-bold text-[#101840]">
+            {event.title}
+          </h2>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close event details"
+            className="shrink-0 rounded-full px-3 py-1 text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#101840]"
+          >
+            ×
+          </button>
+        </div>
+
+        <dl className="space-y-5 text-sm">
+          <div>
+            <dt className="mb-1 font-bold text-[#101840]">Description</dt>
+            <dd className="whitespace-pre-wrap break-words">{event.description?.trim() || 'No description provided.'}</dd>
+          </div>
+          <div>
+            <dt className="mb-1 font-bold text-[#101840]">Location</dt>
+            <dd className="break-words">{event.location?.trim() || 'Location to be announced.'}</dd>
+          </div>
+          <div>
+            <dt className="mb-1 font-bold text-[#101840]">Starts (Pacific)</dt>
+            <dd>{formatDateTime(event.start_time)}</dd>
+          </div>
+          <div>
+            <dt className="mb-1 font-bold text-[#101840]">Ends (Pacific)</dt>
+            <dd>{formatDateTime(event.end_time)}</dd>
+          </div>
+        </dl>
+      </div>
+    </dialog>
+  )
+}
