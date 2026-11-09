@@ -10,6 +10,10 @@ export type CalendarEvent = {
   start_time: string
   end_time: string | null
   flyer_url?: string | null
+  college?: string | null
+  event_type?: string | null
+  food?: boolean | null
+  created_by?: string | null
 }
 
 type Props = {
