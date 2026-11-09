@@ -29,6 +29,37 @@ const testEvent: CalendarEvent = {
   start_time: '2026-11-06T18:00:00-08:00',
   end_time: '2026-11-06T20:00:00-08:00',
 }
+// Turns a database event into the shape the form uses
+const toFormEvent = (event: CalendarEvent): NewEvent => {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const start = new Date(event.start_time)
+  const end = event.end_time ? new Date(event.end_time) : start
+  const time = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`
+  return {
+    title: event.title,
+    date: `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`,
+    startTime: time(start),
+    endTime: time(end),
+    location: event.location ?? '',
+    college: event.college ?? '',
+    eventType: event.event_type ?? '',
+    description: event.description ?? '',
+    food: event.food ?? false,
+    flyer: null,
+  }
+}
+
+// Turns the form's data into what the API expects
+const toApiBody = (event: NewEvent) => ({
+  title: event.title,
+  description: event.description,
+  location: event.location,
+  college: event.college,
+  event_type: event.eventType,
+  food: event.food,
+  start_time: new Date(`${event.date}T${event.startTime}`).toISOString(),
+  end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
+})
 
 export default function Home() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -60,7 +91,8 @@ export default function Home() {
   const [showForm, setShowForm] = useState(false)
 
   const [events, setEvents] = useState<CalendarEvent[]>([])
-  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)  
+  const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null)
   const calendarEvents = process.env.NODE_ENV === 'development' ? [...events, testEvent] : events
 
   const loadEvents = async () => {
@@ -74,22 +106,30 @@ export default function Home() {
 
   const handleSubmitEvent = async (event: NewEvent) => {
     const res = await fetch('/api/events', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-        title: event.title,
-        description: event.description,
-        location: event.location,
-        college: event.college,
-        event_type: event.eventType,
-        food: event.food,
-        start_time: new Date(`${event.date}T${event.startTime}`).toISOString(),
-        end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
-      }),
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(toApiBody(event)),
     })
     if (!res.ok) throw new Error('Failed to save event')
     await loadEvents()
-    console.log('New event submitted:', event)
+  }
+
+  const handleSaveEdit = async (event: NewEvent) => {
+    if (!editingEvent) return
+    const res = await fetch(`/api/events/${editingEvent.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(toApiBody(event)),
+    })
+    if (!res.ok) throw new Error('Failed to update event')
+    await loadEvents()
+  }
+
+  const handleDeleteEvent = async () => {
+    if (!editingEvent) return
+    const res = await fetch(`/api/events/${editingEvent.id}`, { method: 'DELETE' })
+    if (!res.ok) throw new Error('Failed to delete event')
+    await loadEvents()
   }
 
   // Handlers to control the calendar programmatically from your custom buttons
@@ -225,8 +265,11 @@ export default function Home() {
             height="auto"
             eventClick={(info) => {
               info.jsEvent.preventDefault()
-              const event = calendarEvents.find((event) => String(event.id) === info.event.id)
-              if (event) setSelectedEvent(event)
+              const event = calendarEvents.find((e) => String(e.id) === info.event.id)
+              if (!event) return
+              const isMine = !!session && event.created_by === session.user.id
+              if (isPosting && isMine) setEditingEvent(event)
+              else setSelectedEvent(event)
             }}
             events={calendarEvents.map((event) => ({
               id: String(event.id),
@@ -252,6 +295,16 @@ export default function Home() {
           )}
           {isPoster && showForm && (
             <EventForm onClose={() => setShowForm(false)} onSubmit={handleSubmitEvent} />
+          )}
+          {isPosting && editingEvent && (
+            <EventForm
+              key={editingEvent.id}
+              initialEvent={toFormEvent(editingEvent)}
+              existingFlyerUrl={editingEvent.flyer_url ?? undefined}
+              onClose={() => setEditingEvent(null)}
+              onSubmit={handleSaveEdit}
+              onDelete={handleDeleteEvent}
+            />
           )}
           {selectedEvent && (
             <EventDetails event={selectedEvent} onClose={() => setSelectedEvent(null)} />
