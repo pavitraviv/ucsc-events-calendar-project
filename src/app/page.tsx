@@ -93,16 +93,27 @@ export default function Home() {
   const [events, setEvents] = useState<CalendarEvent[]>([])
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)  
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null)
+  
+  // Filter States
+  const [collegeFilter, setCollegeFilter] = useState<string>('')
+  const [eventTypeFilter, setEventTypeFilter] = useState<string>('')
+  const [foodFilter, setFoodFilter] = useState<string>('')
+  
   const calendarEvents = process.env.NODE_ENV === 'development' ? [...events, testEvent] : events
 
   const loadEvents = async () => {
-    const res = await fetch('/api/events')
+    const params = new URLSearchParams()
+    if (collegeFilter) params.append('college', collegeFilter)
+    if (eventTypeFilter) params.append('event_type', eventTypeFilter)
+    if (foodFilter) params.append('food', foodFilter)
+
+    const res = await fetch(`/api/events?${params.toString()}`)
     if (res.ok) setEvents(await res.json())
   }
 
   useEffect(() => {
     loadEvents()
-  }, [])
+  }, [collegeFilter, eventTypeFilter, foodFilter])
 
   const handleSubmitEvent = async (event: NewEvent) => {
     const res = await fetch('/api/events', {
@@ -308,6 +319,76 @@ export default function Home() {
           )}
           {selectedEvent && (
             <EventDetails event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+          )}
+
+          {/* Filter Bar Controls */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            {/* College Filter */}
+            <div>
+              <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">College</label>
+              <select
+                value={collegeFilter}
+                onChange={(e) => setCollegeFilter(e.target.value)}
+                className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+              >
+                <option value="Not college-specific">Not college-specific</option>
+                <option value="Cowell">Cowell</option>
+                <option value="Stevenson">Stevenson</option>
+                <option value="Crown">Crown</option>
+                <option value="Merrill">Merrill</option>
+                <option value="Porter">Porter</option>
+                <option value="Kresge">Kresge</option>
+                <option value="Oakes">Oakes</option>
+                <option value="Rachel Carson">Rachel Carson</option>
+                <option value="College Nine">College Nine</option>
+                <option value="John R. Lewis">John R. Lewis</option>
+              </select>
+            </div>
+
+            {/* Event Type Filter */}
+            <div>
+              <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Event Type</label>
+              <select
+                value={eventTypeFilter}
+                onChange={(e) => setEventTypeFilter(e.target.value)}
+                className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+              >
+                <option value="Social">Social</option>
+                <option value="Academic">Academic</option>
+                <option value="Career">Career</option>
+                <option value="Club">Club</option>
+                <option value="Arts">Arts</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            {/* Food Filter (Boolean) */}
+            <div>
+              <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Food</label>
+              <select
+                value={foodFilter}
+                onChange={(e) => setFoodFilter(e.target.value)}
+                className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+              >
+                <option value="true">Free Food Provided</option>
+                <option value="false">No Food</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Clear Filters Button */}
+          {(collegeFilter || eventTypeFilter || foodFilter) && (
+            <button
+              onClick={() => {
+                setCollegeFilter('')
+                setEventTypeFilter('')
+                setFoodFilter('')
+              }}
+              className="mb-4 text-xs text-indigo-600 underline font-semibold hover:text-indigo-800"
+            >
+              Clear All Filters
+            </button>
           )}
         </div>
       </main>
