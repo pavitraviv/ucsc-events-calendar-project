@@ -12,7 +12,7 @@ estimate_hours: 3
 Serves US-3.1 . This task covers adding tags to events and thus, to the search bar. US-3.1.2 is another separate task. 
 
 ## Specs
-- 4 filtering options/ drop-downs.
+- 3 filtering options/ drop-downs.
 - Tags should be color-coded.
 - Return number of events that fit search criteria.
 - All events must be tagged with at least one tag.
@@ -24,7 +24,7 @@ Serves US-3.1 . This task covers adding tags to events and thus, to the search b
 - No extra options.
 
 ## Acceptance criteria
-1. 4 filtering options/ drop-downs.
+1. 3 filtering options/ drop-downs.
 2. Tags should be labeled.
 3. Return number of events.
 4. Most events +50% are tagged.
