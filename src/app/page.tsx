@@ -95,6 +95,7 @@ export default function Home() {
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null)
   
   // Filter States
+  const [searchQuery, setSearchQuery] = useState<string>('')
   const [collegeFilter, setCollegeFilter] = useState<string>('')
   const [eventTypeFilter, setEventTypeFilter] = useState<string>('')
   const [foodFilter, setFoodFilter] = useState<string>('')
@@ -103,6 +104,7 @@ export default function Home() {
 
   const loadEvents = async () => {
     const params = new URLSearchParams()
+    if (searchQuery) params.append('search', searchQuery)
     if (collegeFilter) params.append('college', collegeFilter)
     if (eventTypeFilter) params.append('event_type', eventTypeFilter)
     if (foodFilter) params.append('food', foodFilter)
@@ -113,7 +115,7 @@ export default function Home() {
 
   useEffect(() => {
     loadEvents()
-  }, [collegeFilter, eventTypeFilter, foodFilter])
+  }, [searchQuery, collegeFilter, eventTypeFilter, foodFilter])
 
   const handleSubmitEvent = async (event: NewEvent) => {
     const res = await fetch('/api/events', {
@@ -244,10 +246,11 @@ export default function Home() {
                 <input
                   type="text"
                   placeholder="Search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
                 />
               </div>
-
               {/* View Toggle Pill */}
               <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-full w-full sm:w-auto justify-center">
                 <button 
@@ -322,7 +325,7 @@ export default function Home() {
           )}
 
           {/* Filter Bar Controls */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
             {/* College Filter */}
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">College</label>
@@ -363,7 +366,7 @@ export default function Home() {
               </select>
             </div>
 
-            {/* Food Filter (Boolean) */}
+            {/* Food Filter */}
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Food</label>
               <select
@@ -378,14 +381,15 @@ export default function Home() {
           </div>
 
           {/* Clear Filters Button */}
-          {(collegeFilter || eventTypeFilter || foodFilter) && (
+          {(searchQuery || collegeFilter || eventTypeFilter || foodFilter) && (
             <button
               onClick={() => {
+                setSearchQuery('')
                 setCollegeFilter('')
                 setEventTypeFilter('')
                 setFoodFilter('')
               }}
-              className="mb-4 text-xs text-indigo-600 underline font-semibold hover:text-indigo-800"
+              className="mt-2 text-xs text-indigo-600 underline font-semibold hover:text-indigo-800"
             >
               Clear All Filters
             </button>
