@@ -167,7 +167,6 @@ export default function Home() {
     }
   }
   
-  // Filter States
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [collegeFilter, setCollegeFilter] = useState<string>('')
   const [eventTypeFilter, setEventTypeFilter] = useState<string>('')
@@ -345,7 +344,7 @@ export default function Home() {
                 )}
 
               {/* Search Bar & Expandable Filter Container */}
-              <div className="relative w-full sm:w-72">
+              <div className="relative w-full sm:w-72" ref={filterRef}>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
