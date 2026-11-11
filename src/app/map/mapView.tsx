@@ -30,7 +30,7 @@ export default function MapView() {
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
             <Marker position={position}>
-                <Popup>Hello from Santa Cruz!</Popup>
+                <Popup >Hello from Santa Cruz!</Popup>
             </Marker>
         </MapContainer>
     </main>

@@ -237,9 +237,6 @@ export default function Home() {
             }}
           />
 
-          {/* Leaflet Map Component*/}
-          <MapView />
-
           {/* Floating Action Button (+) */}
           {isPosting && (
             <button onClick={() => setShowForm(true)} aria-label="Add event" className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
@@ -249,6 +246,10 @@ export default function Home() {
           {isPoster && showForm && (
             <EventForm onClose={() => setShowForm(false)} onSubmit={handleSubmitEvent} />
           )}
+
+          {/* MapView Component */}
+            <MapView />
+
         </div>
       </main>
     </div>
