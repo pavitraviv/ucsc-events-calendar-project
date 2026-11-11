@@ -440,12 +440,11 @@ export default function Home() {
           {selectedEvent && (
             <EventDetails event={selectedEvent} onClose={() => setSelectedEvent(null)} />
           )}
-        </div>      
 
           {/* MapView Component */}
             <MapView />
-
-        </div>
+            
+        </div>      
       </main>
     </div>
   )
