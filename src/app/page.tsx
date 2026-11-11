@@ -402,6 +402,9 @@ export default function Home() {
                 description: event.description,
                 location: event.location,
                 flyerUrl: event.flyer_url,
+                college: event.college, 
+                event_type: event.event_type,
+                food: event.food,
               },
             }))}
             datesSet={(dateInfo) => {

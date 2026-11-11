@@ -69,9 +69,28 @@ export default function EventDetails({ event, onClose }: Props) {
     >
       <div className="p-6 sm:p-8">
         <div className="mb-6 flex items-start justify-between gap-4">
-          <h2 id="event-details-title" className="min-w-0 break-words text-2xl font-bold text-[#101840]">
-            {event.title}
-          </h2>
+          <div className="min-w-0 flex-1">
+            <h2 id="event-details-title" className="min-w-0 break-words text-2xl font-bold text-[#101840] mb-2">
+              {event.title}
+            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              {event.event_type && (
+                <span className="px-3 py-1 bg-rose-200 text-rose-800 rounded-full text-xs font-semibold">
+                  {event.event_type}
+                </span>
+              )}
+              {event.college && (
+                <span className="px-3 py-1 bg-emerald-700 text-white rounded-full text-xs font-semibold">
+                  {event.college}
+                </span>
+              )}
+              {event.food && (
+                <span className="px-3 py-1 bg-blue-600 text-white rounded-full text-xs font-semibold">
+                  Free Food
+                </span>
+              )}
+            </div>
+          </div>
           <button
             type="button"
             autoFocus
