@@ -3,11 +3,29 @@ import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
 
-export async function GET() {
-  const { data, error } = await supabase
-    .from('events')
-    .select('*')
-    .order('start_time')
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url)
+  const search = searchParams.get('search')
+  const college = searchParams.get('college')
+  const eventType = searchParams.get('event_type')
+  const food = searchParams.get('food')
+
+  let query = supabase.from('events').select('*')
+
+  if (search) {
+    query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`)
+  }
+  if (college) {
+    query = query.eq('college', college)
+  }
+  if (eventType) {
+    query = query.eq('event_type', eventType)
+  }
+  if (food !== null && food !== '') {
+    query = query.eq('food', food === 'true')
+  }
+
+  const { data, error } = await query.order('start_time')
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json(data)
 }
