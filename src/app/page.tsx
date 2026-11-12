@@ -17,6 +17,8 @@ import '@fullcalendar/react/themes/classic/palette.css'
 
 // Leaflet Map import
 import "leaflet/dist/leaflet.css";
+import type { MapDestination } from './map/mapView'
+import { findVenue } from '@/lib/venues'
 
 // Dynamically import FullCalendar to prevent SSR hydration errors
 const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
@@ -195,6 +197,23 @@ export default function Home() {
       setCurrentView(viewName)
       setCurrentTitle(calendarApi.view.title)
     }
+  }
+
+
+  // Handler for getting directions and displaying on the map
+  const [destination, setDestination] = useState<MapDestination | null>(null)
+  const mapSectionRef = useRef<HTMLDivElement>(null)
+
+  const handleGetDirections = (event: CalendarEvent) => {
+    if (!event.location) return
+    const coords =
+      event.latitude != null && event.longitude != null
+        ? ([event.latitude, event.longitude] as [number, number])
+        : findVenue(event.location)
+    setDestination({ title: event.title, location: event.location, coords })
+    setTimeout(() => {
+      mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 100)
   }
 
   return (
@@ -438,12 +457,18 @@ export default function Home() {
             />
           )}
           {selectedEvent && (
-            <EventDetails event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+            <EventDetails 
+             event={selectedEvent} 
+             onClose={() => setSelectedEvent(null)}
+             onGetDirections={handleGetDirections} 
+            />
           )}
 
           {/* MapView Component */}
-            <MapView />
-            
+          <div ref={mapSectionRef}>
+            <MapView destination={destination}/>
+          </div>
+
         </div>      
       </main>
     </div>

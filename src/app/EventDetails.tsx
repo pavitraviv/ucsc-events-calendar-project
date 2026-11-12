@@ -14,11 +14,14 @@ export type CalendarEvent = {
   event_type?: string | null
   food?: boolean | null
   created_by?: string | null
+  latitude?: number | null
+  longitude?: number | null
 }
 
 type Props = {
   event: CalendarEvent
   onClose: () => void
+  onGetDirections?: (event: CalendarEvent) => void
 }
 
 function formatDateTime(value: string | null) {
@@ -38,7 +41,7 @@ function formatDateTime(value: string | null) {
   })
 }
 
-export default function EventDetails({ event, onClose }: Props) {
+export default function EventDetails({ event, onClose, onGetDirections }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -101,6 +104,20 @@ export default function EventDetails({ event, onClose }: Props) {
             <dd>{formatDateTime(event.end_time)}</dd>
           </div>
         </dl>
+
+        {onGetDirections && event.location?.trim() && (
+          <button
+            type="button"
+            onClick={() => {
+              onGetDirections(event)
+              dialogRef.current?.close()
+            }}
+            className="mt-6 w-full rounded-full bg-[#101840] px-4 py-2.5 text-sm font-bold text-amber-400 transition hover:bg-[#1d296b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840]"
+          >
+            Get Directions
+          </button>
+        )}
+
       </div>
     </dialog>
   )
