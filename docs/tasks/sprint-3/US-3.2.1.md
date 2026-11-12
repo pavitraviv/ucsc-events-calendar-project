@@ -2,7 +2,7 @@
 id: US-3.2.1
 story: US-3.2
 sprint: 3
-assignee: Ranvir Shergill
+assignee: Ranvir S. Shergill
 estimate_hours: 2
 ---
 
