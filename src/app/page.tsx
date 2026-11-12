@@ -308,13 +308,13 @@ export default function Home() {
                           onChange={(e) => setEventTypeFilter(e.target.value)}
                           className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
                         >
-                          <option value="Social">Social</option>
-                          <option value="Academic">Academic</option>
-                          <option value="Career">Career</option>
-                          <option value="Club">Club</option>
-                          <option value="Arts">Arts</option>
-                          <option value="Sports">Sports</option>
-                          <option value="Other">Other</option>
+                          <option value="Social">Social ({calendarEvents.filter(e => e.event_type === 'Social').length})</option>
+                          <option value="Academic">Academic ({calendarEvents.filter(e => e.event_type === 'Academic').length})</option>
+                          <option value="Career">Career ({calendarEvents.filter(e => e.event_type === 'Career').length})</option>
+                          <option value="Club">Club ({calendarEvents.filter(e => e.event_type === 'Club').length})</option>
+                          <option value="Arts">Arts ({calendarEvents.filter(e => e.event_type === 'Arts').length})</option>
+                          <option value="Sports">Sports ({calendarEvents.filter(e => e.event_type === 'Sports').length})</option>
+                          <option value="Other">Other ({calendarEvents.filter(e => e.event_type === 'Other').length})</option>
                         </select>
                       </div>
 
