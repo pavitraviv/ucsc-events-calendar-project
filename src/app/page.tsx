@@ -104,6 +104,68 @@ export default function Home() {
   const [events, setEvents] = useState<CalendarEvent[]>([])
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)  
   const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null)
+  const [sharedEventMessage, setSharedEventMessage] = useState('')
+  // Keep the pending lookup available so closing the popup can cancel it.
+  const sharedEventRequest = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    // A link such as /?event=42 opens that event when the page first loads.
+    // Without this parameter, leave the normal calendar behavior alone.
+    const eventId = new URLSearchParams(window.location.search).get('event')
+    if (eventId === null) return
+
+    const controller = new AbortController()
+    sharedEventRequest.current = controller
+    const loadSharedEvent = async () => {
+      if (!eventId) {
+        setSharedEventMessage('Event not found')
+        return
+      }
+      setSharedEventMessage('Loading event...')
+      try {
+        // Fetch by ID so filters and the displayed calendar month cannot hide it.
+        const response = await fetch(`/api/events/${encodeURIComponent(eventId)}`, {
+          signal: controller.signal,
+        })
+        // Ignore results if the visitor already closed the details or left the page.
+        if (controller.signal.aborted) return
+        if (!response.ok) {
+          setSharedEventMessage(response.status === 404
+            ? 'Event not found'
+            : 'Unable to load event. Please try again.')
+          return
+        }
+        const event: CalendarEvent = await response.json()
+        // Reading the response also takes time, so check for cancellation again.
+        if (controller.signal.aborted) return
+        setSelectedEvent(event)
+        setSharedEventMessage('')
+      } catch {
+        // Cancelling a lookup is expected and should not display a loading error.
+        if (!controller.signal.aborted) {
+          setSharedEventMessage('Unable to load event. Please try again.')
+        }
+      }
+    }
+
+    void loadSharedEvent()
+    // Stop the lookup when this page unmounts, including during navigation.
+    return () => controller.abort()
+  }, [])
+
+  const closeEventDetails = () => {
+    // Prevent a slow response from reopening details after they were dismissed.
+    sharedEventRequest.current?.abort()
+    setSharedEventMessage('')
+    setSelectedEvent(null)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('event')) {
+      // Remove only the event ID so refreshing does not reopen the closed popup.
+      // Keep other URL parameters and update the address without reloading the page.
+      url.searchParams.delete('event')
+      window.history.replaceState(window.history.state, '', url)
+    }
+  }
   
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [collegeFilter, setCollegeFilter] = useState<string>('')
@@ -406,6 +468,12 @@ export default function Home() {
 
           </div>
 
+          {sharedEventMessage && (
+            <p role="status" className="mb-4 rounded-lg bg-slate-100 p-3 text-sm text-slate-700">
+              {sharedEventMessage}
+            </p>
+          )}
+
           {/* FullCalendar Component */}
           <FullCalendar
             ref={calendarRef}
@@ -460,10 +528,11 @@ export default function Home() {
             />
           )}
           {selectedEvent && (
-            <EventDetails 
-             event={selectedEvent} 
-             onClose={() => setSelectedEvent(null)}
-             onGetDirections={handleGetDirections} 
+            <EventDetails
+              key={selectedEvent.id}
+              event={selectedEvent}
+              onClose={closeEventDetails}
+              onGetDirections={handleGetDirections}
             />
           )}
 

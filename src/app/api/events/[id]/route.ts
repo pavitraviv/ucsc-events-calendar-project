@@ -5,6 +5,39 @@ import { supabase } from '@/lib/supabase'
 
 type Params = { params: Promise<{ id: string }> }
 
+// Shared links are public: visitors can read event details without signing in.
+// Editing and deleting still use the permission checks below.
+export async function GET(_req: Request, { params }: Params) {
+  const { id } = await params
+  const notFound = () => NextResponse.json({ error: 'Event not found' }, { status: 404 })
+  // Existing event IDs may be numeric or UUIDs, depending on the database setup.
+  if (!/^(\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.test(id)) {
+    return notFound()
+  }
+
+  try {
+    // Select public event fields explicitly instead of returning every table column.
+    // maybeSingle returns null when there is no event with this ID.
+    const { data, error } = await supabase
+      .from('events')
+      .select('id,title,description,location,start_time,end_time,flyer_url,college,event_type,food')
+      .eq('id', id)
+      .maybeSingle()
+
+    if (error) {
+      // PostgreSQL uses 22P02 for a wrong ID format and 22003 for an out-of-range number.
+      // Both mean the link cannot identify an event in this database.
+      if (error.code === '22P02' || error.code === '22003') return notFound()
+      return NextResponse.json({ error: 'Unable to load event' }, { status: 500 })
+    }
+    if (!data) return notFound()
+    return NextResponse.json(data)
+  } catch {
+    // Return a general message rather than exposing internal database errors.
+    return NextResponse.json({ error: 'Unable to load event' }, { status: 500 })
+  }
+}
+
 async function getPoster() {
   const session = await auth.api.getSession({ headers: await headers() })
   if (!session || session.user.role !== 'poster') return null
