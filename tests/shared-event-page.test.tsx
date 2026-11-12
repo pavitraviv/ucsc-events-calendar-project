@@ -4,8 +4,8 @@ import { beforeEach, expect, test, vi } from 'vitest'
 
 // Calendar rendering and authentication are external to shared-link resolution.
 vi.mock('next/dynamic', () => ({
-  default: () => function Calendar({ events, eventClick }: {
-    events: { id: string; title: string }[]
+  default: () => function Calendar({ events = [], eventClick }: {
+    events?: { id: string; title: string }[]
     eventClick: (info: { event: { id: string }; jsEvent: { preventDefault: () => void } }) => void
   }) {
     return <div aria-label="Calendar">{events.map(event => (

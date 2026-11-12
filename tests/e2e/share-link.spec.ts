@@ -3,6 +3,11 @@ import { expect, test } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   // Session storage is independent of this public viewing feature.
   await page.route('**/api/auth/get-session', route => route.fulfill({ json: null }))
+  // Keep map tests independent of external tile servers and internet access.
+  await page.route('**://*.tile.openstreetmap.org/**', route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aQz8AAAAASUVORK5CYII=', 'base64'),
+  }))
 })
 
 test('US-3.2.1 copies a link, opens it signed out, and survives refresh', async ({ page, context }) => {
@@ -66,4 +71,16 @@ test('US-3.2.1 reports missing events and database failures through the real end
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'UCSC Events Calendar' })).toBeVisible()
   await expect(page.getByRole('status')).toHaveCount(0)
+})
+
+test('US-3.2.1 keeps map directions available from a shared event', async ({ page }) => {
+  await page.goto('/?event=42')
+  const dialog = page.getByRole('dialog', { name: 'Campus Game Night' })
+  await expect(dialog.getByRole('button', { name: 'Copy link' })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Get Directions' }).click()
+  await expect(dialog).not.toBeVisible()
+  await expect(page.getByRole('link', { name: 'Open Maps' })).toHaveAttribute(
+    'href', 'https://www.google.com/maps/dir/?api=1&destination=36.9962,-122.0524'
+  )
+  await expect(page).toHaveURL('http://127.0.0.1:3000/')
 })

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { VENUE_NAMES, findVenue } from '@/lib/venues'
 
 export type NewEvent = {
   title: string
@@ -129,8 +130,17 @@ type Props = {
 
           <div>
             <label htmlFor="location" className={labelClass}>Location</label>
-            <input id="location" required placeholder="e.g. Stevenson Event Center" className={inputClass}
+            <input id="location" required list="venue-options"
+              placeholder="e.g. Stevenson Event Center" className={inputClass}
               value={form.location} onChange={(e) => update('location', e.target.value)} />
+            <datalist id="venue-options">
+              {VENUE_NAMES.map((v) => <option key={v} value={v} />)}
+            </datalist>
+            {form.location.trim() && !findVenue(form.location) && (
+              <p className="mt-1 text-xs text-slate-500">
+                Not a recognized campus venue, so the map pin will be approximate. Pick a suggestion for an exact pin.
+              </p>
+            )}
           </div>
 
           <div className="flex gap-3">

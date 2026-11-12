@@ -45,3 +45,14 @@ test('US-3.2.1 supports keyboard copying with screen-reader feedback (AC6)', asy
   await user.keyboard('{Enter}')
   await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copied!'))
 })
+
+test('US-3.2.1 keeps the directions action alongside copying after merging maps', async () => {
+  const user = userEvent.setup()
+  const onGetDirections = vi.fn()
+  const onClose = vi.fn()
+  render(<EventDetails event={event} onClose={onClose} onGetDirections={onGetDirections} />)
+  expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Get Directions' }))
+  expect(onGetDirections).toHaveBeenCalledWith(event)
+  expect(onClose).toHaveBeenCalled()
+})
