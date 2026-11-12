@@ -287,17 +287,17 @@ export default function Home() {
                           onChange={(e) => setCollegeFilter(e.target.value)}
                           className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
                         >
-                          <option value="Not college-specific">Not college-specific</option>
-                          <option value="Cowell">Cowell</option>
-                          <option value="Stevenson">Stevenson</option>
-                          <option value="Crown">Crown</option>
-                          <option value="Merrill">Merrill</option>
-                          <option value="Porter">Porter</option>
-                          <option value="Kresge">Kresge</option>
-                          <option value="Oakes">Oakes</option>
-                          <option value="Rachel Carson">Rachel Carson</option>
-                          <option value="College Nine">College Nine</option>
-                          <option value="John R. Lewis">John R. Lewis</option>
+                          <option value="Not college-specific">Not college-specific ({calendarEvents.filter(e => e.college === 'Not college-specific').length})</option>
+                          <option value="Cowell">Cowell ({calendarEvents.filter(e => e.college === 'Cowell').length})</option>
+                          <option value="Stevenson">Stevenson ({calendarEvents.filter(e => e.college === 'Stevenson').length})</option>
+                          <option value="Crown">Crown ({calendarEvents.filter(e => e.college === 'Crown').length})</option>
+                          <option value="Merrill">Merrill ({calendarEvents.filter(e => e.college === 'Merrill').length})</option>
+                          <option value="Porter">Porter ({calendarEvents.filter(e => e.college === 'Porter').length})</option>
+                          <option value="Kresge">Kresge ({calendarEvents.filter(e => e.college === 'Kresge').length})</option>
+                          <option value="Oakes">Oakes ({calendarEvents.filter(e => e.college === 'Oakes').length})</option>
+                          <option value="Rachel Carson">Rachel Carson ({calendarEvents.filter(e => e.college === 'Rachel Carson').length})</option>
+                          <option value="College Nine">College Nine ({calendarEvents.filter(e => e.college === 'College Nine').length})</option>
+                          <option value="John R. Lewis">John R. Lewis ({calendarEvents.filter(e => e.college === 'John R. Lewis').length})</option>
                         </select>
                       </div>
 
@@ -308,13 +308,13 @@ export default function Home() {
                           onChange={(e) => setEventTypeFilter(e.target.value)}
                           className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
                         >
-                          <option value="Social">Social</option>
-                          <option value="Academic">Academic</option>
-                          <option value="Career">Career</option>
-                          <option value="Club">Club</option>
-                          <option value="Arts">Arts</option>
-                          <option value="Sports">Sports</option>
-                          <option value="Other">Other</option>
+                          <option value="Social">Social ({calendarEvents.filter(e => e.event_type === 'Social').length})</option>
+                          <option value="Academic">Academic ({calendarEvents.filter(e => e.event_type === 'Academic').length})</option>
+                          <option value="Career">Career ({calendarEvents.filter(e => e.event_type === 'Career').length})</option>
+                          <option value="Club">Club ({calendarEvents.filter(e => e.event_type === 'Club').length})</option>
+                          <option value="Arts">Arts ({calendarEvents.filter(e => e.event_type === 'Arts').length})</option>
+                          <option value="Sports">Sports ({calendarEvents.filter(e => e.event_type === 'Sports').length})</option>
+                          <option value="Other">Other ({calendarEvents.filter(e => e.event_type === 'Other').length})</option>
                         </select>
                       </div>
 
@@ -325,8 +325,8 @@ export default function Home() {
                           onChange={(e) => setFoodFilter(e.target.value)}
                           className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
                         >
-                          <option value="true">Free Food Provided</option>
-                          <option value="false">No Food</option>
+                          <option value="true">Free Food Provided ({calendarEvents.filter(e => e.food === true).length})</option>
+                          <option value="false">No Food ({calendarEvents.filter(e => e.food === false).length})</option>
                         </select>
                       </div>
 
@@ -402,6 +402,9 @@ export default function Home() {
                 description: event.description,
                 location: event.location,
                 flyerUrl: event.flyer_url,
+                college: event.college, 
+                event_type: event.event_type,
+                food: event.food,
               },
             }))}
             datesSet={(dateInfo) => {
