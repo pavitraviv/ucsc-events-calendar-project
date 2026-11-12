@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export type CalendarEvent = {
   id: string | number
@@ -40,6 +40,26 @@ function formatDateTime(value: string | null) {
 
 export default function EventDetails({ event, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  // Track copy progress so the popup can show success or a manual-copy option.
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
+  const [shareUrl, setShareUrl] = useState('')
+
+  const copyLink = async () => {
+    // Share only the site address and event ID, leaving out filters and login data.
+    // Encoding keeps special characters in an ID from changing the URL's meaning.
+    const url = `${window.location.origin}/?event=${encodeURIComponent(String(event.id))}`
+    setShareUrl(url)
+    setCopyStatus('copying')
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+      await navigator.clipboard.writeText(url)
+      // Report success only after the browser finishes writing to the clipboard.
+      setCopyStatus('copied')
+    } catch {
+      // Some browsers block clipboard access; let the visitor copy the URL manually.
+      setCopyStatus('manual')
+    }
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -120,6 +140,33 @@ export default function EventDetails({ event, onClose }: Props) {
             <dd>{formatDateTime(event.end_time)}</dd>
           </div>
         </dl>
+
+        <div className="mt-6 border-t border-slate-200 pt-5">
+          <button
+            type="button"
+            onClick={copyLink}
+            disabled={copyStatus === 'copying'}
+            className="rounded-full bg-[#101840] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1d296b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840] disabled:opacity-60"
+          >
+            Copy link
+          </button>
+          {/* The status role lets screen readers announce the copy result. */}
+          <p role="status" className="mt-2 text-sm text-slate-600">
+            {copyStatus === 'copied' ? 'Link copied!' : copyStatus === 'manual' ? 'Copy this link manually.' : ''}
+          </p>
+          {copyStatus === 'manual' && (
+            <label className="mt-3 block text-sm font-semibold text-[#101840]">
+              Event link
+              <input
+                type="text"
+                readOnly
+                value={shareUrl}
+                onFocus={(e) => e.currentTarget.select()}
+                className="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm font-normal text-slate-700"
+              />
+            </label>
+          )}
+        </div>
       </div>
     </dialog>
   )

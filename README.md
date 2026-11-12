@@ -49,6 +49,32 @@ To test with real calendar events:
 4. Check an event with no description, an event without an end time, and an event spanning midnight.
 5. Check the close button, Escape, background click, keyboard focus, and a narrow mobile viewport.
 
+## Sharing events
+
+Open a saved event's details and choose **Copy link**. Paste the link into a
+message or social post. Opening or refreshing `/?event=<event ID>` shows that
+event without requiring sign-in. If the browser blocks clipboard access, the
+popup provides a link you can select and copy manually.
+
+Shared links need events saved in Supabase. The development-only sample event
+and `/preview` sample are not saved and do not have working public links.
+Local links work only while your local server is running; use your deployed
+site's links when sharing with others.
+
+Run the task's component and endpoint tests with `npm test`. To run browser
+tests, install Chromium once and then run:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Browser tests start local servers on ports 3000 and 4400. They use a local test
+data service and placeholder settings, so no Supabase credentials are needed
+and no team data is changed. Stop any existing server on those ports first.
+Testing real saved events requires `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY` in your local environment.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
