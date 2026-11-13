@@ -7,16 +7,69 @@ import classicThemePlugin from '@fullcalendar/react/themes/classic'
 import ProfileButton from '@/app/ProfileButton'
 import { authClient } from '@/lib/auth-client'
 import RoleChooser from '@/app/RoleChooser'
+import EventForm, { type NewEvent } from '@/app/EventForm'
+import EventDetails, { type CalendarEvent } from '@/app/EventDetails'
 
 // FullCalendar v7 CSS imports
 import '@fullcalendar/react/skeleton.css'
 import '@fullcalendar/react/themes/classic/theme.css'
 import '@fullcalendar/react/themes/classic/palette.css'
 
+// Leaflet Map import
+import "leaflet/dist/leaflet.css";
+import type { MapDestination } from './map/mapView'
+import { findVenue } from '@/lib/venues'
+
 // Dynamically import FullCalendar to prevent SSR hydration errors
 const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
   ssr: false,
   loading: () => <p className="text-slate-500 text-center py-12">Loading calendar...</p>,
+})
+
+const testEvent: CalendarEvent = {
+  id: 'local-test-event',
+  title: 'Test Event: Campus Game Night',
+  description: 'This is a test event for checking the details popup. Join other UCSC students for board games and snacks!',
+  location: 'Stevenson Event Center',
+  start_time: '2026-11-06T18:00:00-08:00',
+  end_time: '2026-11-06T20:00:00-08:00',
+}
+// Turns a database event into the shape the form uses
+const toFormEvent = (event: CalendarEvent): NewEvent => {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const start = new Date(event.start_time)
+  const end = event.end_time ? new Date(event.end_time) : start
+  const time = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`
+  return {
+    title: event.title,
+    date: `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`,
+    startTime: time(start),
+    endTime: time(end),
+    location: event.location ?? '',
+    college: event.college ?? '',
+    eventType: event.event_type ?? '',
+    description: event.description ?? '',
+    food: event.food ?? false,
+    flyer: null,
+  }
+}
+
+// Turns the form's data into what the API expects
+const toApiBody = (event: NewEvent) => ({
+  title: event.title,
+  description: event.description,
+  location: event.location,
+  college: event.college,
+  event_type: event.eventType,
+  food: event.food,
+  start_time: new Date(`${event.date}T${event.startTime}`).toISOString(),
+  end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
+})
+
+// Dynamically import Leaflet map
+const MapView = dynamic(() => import("./map/mapView"), {
+   ssr: false,
+   loading: () => <p className="text-slate-500 text-center py-12">Loading map...</p>
 })
 
 export default function Home() {
@@ -46,6 +99,141 @@ export default function Home() {
 
   const isPoster = session?.user.role === 'poster'
   const isPosting = isPoster && mode === 'posting'
+  const [showForm, setShowForm] = useState(false)
+
+  const [events, setEvents] = useState<CalendarEvent[]>([])
+  const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null)  
+  const [editingEvent, setEditingEvent] = useState<CalendarEvent | null>(null)
+  const [sharedEventMessage, setSharedEventMessage] = useState('')
+  // Keep the pending lookup available so closing the popup can cancel it.
+  const sharedEventRequest = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    // A link such as /?event=42 opens that event when the page first loads.
+    // Without this parameter, leave the normal calendar behavior alone.
+    const eventId = new URLSearchParams(window.location.search).get('event')
+    if (eventId === null) return
+
+    const controller = new AbortController()
+    sharedEventRequest.current = controller
+    const loadSharedEvent = async () => {
+      if (!eventId) {
+        setSharedEventMessage('Event not found')
+        return
+      }
+      setSharedEventMessage('Loading event...')
+      try {
+        // Fetch by ID so filters and the displayed calendar month cannot hide it.
+        const response = await fetch(`/api/events/${encodeURIComponent(eventId)}`, {
+          signal: controller.signal,
+        })
+        // Ignore results if the visitor already closed the details or left the page.
+        if (controller.signal.aborted) return
+        if (!response.ok) {
+          setSharedEventMessage(response.status === 404
+            ? 'Event not found'
+            : 'Unable to load event. Please try again.')
+          return
+        }
+        const event: CalendarEvent = await response.json()
+        // Reading the response also takes time, so check for cancellation again.
+        if (controller.signal.aborted) return
+        setSelectedEvent(event)
+        setSharedEventMessage('')
+      } catch {
+        // Cancelling a lookup is expected and should not display a loading error.
+        if (!controller.signal.aborted) {
+          setSharedEventMessage('Unable to load event. Please try again.')
+        }
+      }
+    }
+
+    void loadSharedEvent()
+    // Stop the lookup when this page unmounts, including during navigation.
+    return () => controller.abort()
+  }, [])
+
+  const closeEventDetails = () => {
+    // Prevent a slow response from reopening details after they were dismissed.
+    sharedEventRequest.current?.abort()
+    setSharedEventMessage('')
+    setSelectedEvent(null)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('event')) {
+      // Remove only the event ID so refreshing does not reopen the closed popup.
+      // Keep other URL parameters and update the address without reloading the page.
+      url.searchParams.delete('event')
+      window.history.replaceState(window.history.state, '', url)
+    }
+  }
+  
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [collegeFilter, setCollegeFilter] = useState<string>('')
+  const [eventTypeFilter, setEventTypeFilter] = useState<string>('')
+  const [foodFilter, setFoodFilter] = useState<string>('')
+
+  const [appliedSearch, setAppliedSearch] = useState<string>('')
+  const [appliedCollege, setAppliedCollege] = useState<string>('')
+  const [appliedEventType, setAppliedEventType] = useState<string>('')
+  const [appliedFood, setAppliedFood] = useState<string>('')
+
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const filterRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (filterRef.current && !filterRef.current.contains(event.target as Node)) {
+        setIsFilterOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  const calendarEvents = process.env.NODE_ENV === 'development' ? [...events, testEvent] : events
+
+  const loadEvents = async () => {
+    const params = new URLSearchParams()
+    if (appliedSearch) params.append('search', appliedSearch)
+    if (appliedCollege) params.append('college', appliedCollege)
+    if (appliedEventType) params.append('event_type', appliedEventType)
+    if (appliedFood) params.append('food', appliedFood)
+
+    const res = await fetch(`/api/events?${params.toString()}`)
+    if (res.ok) setEvents(await res.json())
+  }
+
+  useEffect(() => {
+    loadEvents()
+  }, [appliedSearch, appliedCollege, appliedEventType, appliedFood])
+
+  const handleSubmitEvent = async (event: NewEvent) => {
+    const res = await fetch('/api/events', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(toApiBody(event)),
+    })
+    if (!res.ok) throw new Error('Failed to save event')
+    await loadEvents()
+  }
+
+  const handleSaveEdit = async (event: NewEvent) => {
+    if (!editingEvent) return
+    const res = await fetch(`/api/events/${editingEvent.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(toApiBody(event)),
+    })
+    if (!res.ok) throw new Error('Failed to update event')
+    await loadEvents()
+  }
+
+  const handleDeleteEvent = async () => {
+    if (!editingEvent) return
+    const res = await fetch(`/api/events/${editingEvent.id}`, { method: 'DELETE' })
+    if (!res.ok) throw new Error('Failed to delete event')
+    await loadEvents()
+  }
 
   // Handlers to control the calendar programmatically from your custom buttons
   const handlePrev = () => {
@@ -71,6 +259,23 @@ export default function Home() {
       setCurrentView(viewName)
       setCurrentTitle(calendarApi.view.title)
     }
+  }
+
+
+  // Handler for getting directions and displaying on the map
+  const [destination, setDestination] = useState<MapDestination | null>(null)
+  const mapSectionRef = useRef<HTMLDivElement>(null)
+
+  const handleGetDirections = (event: CalendarEvent) => {
+    if (!event.location) return
+    const coords =
+      event.latitude != null && event.longitude != null
+        ? ([event.latitude, event.longitude] as [number, number])
+        : findVenue(event.location)
+    setDestination({ title: event.title, location: event.location, coords })
+    setTimeout(() => {
+      mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 100)
   }
 
   return (
@@ -138,20 +343,112 @@ export default function Home() {
                   </div>
                 )}
 
-              {/* Search Bar */}
-              <div className="relative w-full sm:w-56">
-                <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </span>
-                <input
-                  type="text"
-                  placeholder="Search"
-                  className="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
-                />
-              </div>
+              {/* Search Bar & Expandable Filter Container */}
+              <div className="relative w-full sm:w-72" ref={filterRef}>
+                <div className="relative">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    placeholder="Search events..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onFocus={() => setIsFilterOpen(true)}
+                    className="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                  />
+                </div>
 
+                {/* Expandable Filter Panel */}
+                {isFilterOpen && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 z-50">
+                    <div className="flex justify-between items-center mb-3">
+                      <span className="text-xs font-bold uppercase text-slate-500 tracking-wider">Filters</span>
+                      <button onClick={() => setIsFilterOpen(false)} className="text-slate-400 hover:text-slate-600 text-xs font-bold">✕ Close</button>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">College</label>
+                        <select
+                          value={collegeFilter}
+                          onChange={(e) => setCollegeFilter(e.target.value)}
+                          className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                        >
+                          <option value="Not college-specific">Not college-specific ({calendarEvents.filter(e => e.college === 'Not college-specific').length})</option>
+                          <option value="Cowell">Cowell ({calendarEvents.filter(e => e.college === 'Cowell').length})</option>
+                          <option value="Stevenson">Stevenson ({calendarEvents.filter(e => e.college === 'Stevenson').length})</option>
+                          <option value="Crown">Crown ({calendarEvents.filter(e => e.college === 'Crown').length})</option>
+                          <option value="Merrill">Merrill ({calendarEvents.filter(e => e.college === 'Merrill').length})</option>
+                          <option value="Porter">Porter ({calendarEvents.filter(e => e.college === 'Porter').length})</option>
+                          <option value="Kresge">Kresge ({calendarEvents.filter(e => e.college === 'Kresge').length})</option>
+                          <option value="Oakes">Oakes ({calendarEvents.filter(e => e.college === 'Oakes').length})</option>
+                          <option value="Rachel Carson">Rachel Carson ({calendarEvents.filter(e => e.college === 'Rachel Carson').length})</option>
+                          <option value="College Nine">College Nine ({calendarEvents.filter(e => e.college === 'College Nine').length})</option>
+                          <option value="John R. Lewis">John R. Lewis ({calendarEvents.filter(e => e.college === 'John R. Lewis').length})</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Event Type</label>
+                        <select
+                          value={eventTypeFilter}
+                          onChange={(e) => setEventTypeFilter(e.target.value)}
+                          className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                        >
+                          <option value="Social">Social ({calendarEvents.filter(e => e.event_type === 'Social').length})</option>
+                          <option value="Academic">Academic ({calendarEvents.filter(e => e.event_type === 'Academic').length})</option>
+                          <option value="Career">Career ({calendarEvents.filter(e => e.event_type === 'Career').length})</option>
+                          <option value="Club">Club ({calendarEvents.filter(e => e.event_type === 'Club').length})</option>
+                          <option value="Arts">Arts ({calendarEvents.filter(e => e.event_type === 'Arts').length})</option>
+                          <option value="Sports">Sports ({calendarEvents.filter(e => e.event_type === 'Sports').length})</option>
+                          <option value="Other">Other ({calendarEvents.filter(e => e.event_type === 'Other').length})</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Food</label>
+                        <select
+                          value={foodFilter}
+                          onChange={(e) => setFoodFilter(e.target.value)}
+                          className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                        >
+                          <option value="true">Free Food Provided ({calendarEvents.filter(e => e.food === true).length})</option>
+                          <option value="false">No Food ({calendarEvents.filter(e => e.food === false).length})</option>
+                        </select>
+                      </div>
+
+                      {/* Apply Filter Button */}
+                      <button
+                        onClick={() => {
+                          setAppliedSearch(searchQuery)
+                          setAppliedCollege(collegeFilter)
+                          setAppliedEventType(eventTypeFilter)
+                          setAppliedFood(foodFilter)
+                          setIsFilterOpen(false)
+                        }}
+                        className="w-full mt-2 py-2 bg-[#101840] text-white rounded-md text-xs font-semibold uppercase tracking-wider hover:bg-slate-800 transition"
+                      >
+                        Apply Filter(s)
+                      </button>
+
+                      {(appliedSearch || appliedCollege || appliedEventType || appliedFood) && (
+                        <button
+                          onClick={() => {
+                            setSearchQuery(''); setCollegeFilter(''); setEventTypeFilter(''); setFoodFilter('');
+                            setAppliedSearch(''); setAppliedCollege(''); setAppliedEventType(''); setAppliedFood('');
+                          }}
+                          className="w-full text-center mt-1 text-xs text-indigo-600 underline font-semibold hover:text-indigo-800"
+                        >
+                          Clear All Filters & Search
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
               {/* View Toggle Pill */}
               <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-full w-full sm:w-auto justify-center">
                 <button 
@@ -171,6 +468,12 @@ export default function Home() {
 
           </div>
 
+          {sharedEventMessage && (
+            <p role="status" className="mb-4 rounded-lg bg-slate-100 p-3 text-sm text-slate-700">
+              {sharedEventMessage}
+            </p>
+          )}
+
           {/* FullCalendar Component */}
           <FullCalendar
             ref={calendarRef}
@@ -178,6 +481,28 @@ export default function Home() {
             initialView="dayGridMonth"
             headerToolbar={false}
             height="auto"
+            eventClick={(info) => {
+              info.jsEvent.preventDefault()
+              const event = calendarEvents.find((e) => String(e.id) === info.event.id)
+              if (!event) return
+              const isMine = !!session && event.created_by === session.user.id
+              if (isPosting && isMine) setEditingEvent(event)
+              else setSelectedEvent(event)
+            }}
+            events={calendarEvents.map((event) => ({
+              id: String(event.id),
+              title: event.title,
+              start: event.start_time,
+              end: event.end_time ?? undefined,
+              extendedProps: {
+                description: event.description,
+                location: event.location,
+                flyerUrl: event.flyer_url,
+                college: event.college, 
+                event_type: event.event_type,
+                food: event.food,
+              },
+            }))}
             datesSet={(dateInfo) => {
               setCurrentTitle(dateInfo.view.title)
             }}
@@ -185,11 +510,38 @@ export default function Home() {
 
           {/* Floating Action Button (+) */}
           {isPosting && (
-            <button className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
+            <button onClick={() => setShowForm(true)} aria-label="Add event" className="absolute -bottom-7 -right-7 bg-[#101840] text-amber-400 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-indigo-950 transition text-3xl font-bold border-4 border-slate-100 z-50">
               +
             </button>
           )}
-        </div>
+          {isPoster && showForm && (
+            <EventForm onClose={() => setShowForm(false)} onSubmit={handleSubmitEvent} />
+          )}
+          {isPosting && editingEvent && (
+            <EventForm
+              key={editingEvent.id}
+              initialEvent={toFormEvent(editingEvent)}
+              existingFlyerUrl={editingEvent.flyer_url ?? undefined}
+              onClose={() => setEditingEvent(null)}
+              onSubmit={handleSaveEdit}
+              onDelete={handleDeleteEvent}
+            />
+          )}
+          {selectedEvent && (
+            <EventDetails
+              key={selectedEvent.id}
+              event={selectedEvent}
+              onClose={closeEventDetails}
+              onGetDirections={handleGetDirections}
+            />
+          )}
+
+          {/* MapView Component */}
+          <div ref={mapSectionRef}>
+            <MapView destination={destination}/>
+          </div>
+
+        </div>      
       </main>
     </div>
   )
