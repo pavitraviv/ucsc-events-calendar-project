@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
+import { deleteFlyerFile } from '@/lib/flyers'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -50,6 +51,15 @@ export async function PATCH(req: Request, { params }: Params) {
   if (!user) return NextResponse.json({ error: 'Not allowed' }, { status: 403 })
 
   const body = await req.json()
+
+  // Remember the current flyer so its file can be deleted if it's replaced or removed
+  const { data: current } = await supabase
+    .from('events')
+    .select('flyer_url')
+    .eq('id', id)
+    .eq('created_by', user.id)
+    .maybeSingle()
+
   const { data, error } = await supabase
     .from('events')
     .update({
@@ -61,6 +71,7 @@ export async function PATCH(req: Request, { params }: Params) {
       food: Boolean(body.food),
       start_time: body.start_time,
       end_time: body.end_time,
+      flyer_url: body.flyer_url || null,
     })
     .eq('id', id)
     .eq('created_by', user.id)
@@ -69,6 +80,11 @@ export async function PATCH(req: Request, { params }: Params) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   if (!data) return NextResponse.json({ error: 'Event not found or not yours' }, { status: 404 })
+
+  // The event saved, so now it's safe to delete the old flyer file
+  if (current?.flyer_url && current.flyer_url !== data.flyer_url) {
+    await deleteFlyerFile(current.flyer_url, user.id)
+  }
   return NextResponse.json(data)
 }
 
@@ -87,5 +103,8 @@ export async function DELETE(_req: Request, { params }: Params) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   if (!data) return NextResponse.json({ error: 'Event not found or not yours' }, { status: 404 })
+
+  // Deleting an event also deletes its flyer file
+  await deleteFlyerFile(data.flyer_url, user.id)
   return NextResponse.json({ deleted: true })
 }

@@ -14,6 +14,7 @@ export type NewEvent = {
   description: string
   food: boolean
   flyer: File | null
+  removeFlyer?: boolean
 }
 
 const emptyEvent: NewEvent = {
@@ -48,15 +49,24 @@ type Props = {
   const [preview, setPreview] = useState<string | null>(existingFlyerUrl ?? null)
   const handleFlyer = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null
-    if (file && file.size > 5 * 1024 * 1024) {
+    if (file && file.size > 4 * 1024 * 1024) {
       setError('The flyer has to be smaller than 5 MB.')
       e.target.value = ''
       return
     }
     setError('')
-    update('flyer', file)
+    setForm({ ...form, flyer: file, removeFlyer: false })
+    setChanged(true)
     setPreview(file ? URL.createObjectURL(file) : null)
   }
+
+    const handleRemoveFlyer = () => {
+      setForm({ ...form, flyer: null, removeFlyer: true })
+      setChanged(true)
+      setPreview(null)
+      const input = document.getElementById('flyer') as HTMLInputElement | null
+      if (input) input.value = ''
+    }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -172,9 +182,15 @@ type Props = {
             <input id="flyer" type="file" accept="image/*" onChange={handleFlyer}
               className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-[#101840] file:px-4 file:py-2 file:text-sm file:font-bold file:text-amber-400 hover:file:bg-[#1d296b]" />
             {preview && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={preview} alt="Flyer preview"
-                className="mt-3 max-h-64 rounded-lg border border-slate-200" />
+              <div className="mt-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={preview} alt="Flyer preview"
+                  className="max-h-64 rounded-lg border border-slate-200" />
+                <button type="button" onClick={handleRemoveFlyer}
+                  className="mt-2 text-sm font-bold text-red-600 hover:underline">
+                  Remove flyer
+                </button>
+              </div>
             )}
           </div>
           <label className="flex items-center gap-2 text-sm text-slate-700">
