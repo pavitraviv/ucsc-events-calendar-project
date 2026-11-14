@@ -48,6 +48,7 @@ export async function POST(req: Request) {
         food: Boolean(body.food),
         start_time: body.start_time,
         end_time: body.end_time,
+        flyer_url: body.flyer_url || null,
         created_by: session.user.id,
     })
 

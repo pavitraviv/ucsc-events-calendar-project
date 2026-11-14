@@ -125,6 +125,15 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
           </button>
         </div>
 
+        {event.flyer_url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={event.flyer_url}
+            alt={`Flyer for ${event.title}`}
+            className="mb-6 max-h-96 w-full rounded-lg border border-slate-200 object-contain"
+          />
+        )}   
+        
         <dl className="space-y-5 text-sm">
           <div>
             <dt className="mb-1 font-bold text-[#101840]">Description</dt>

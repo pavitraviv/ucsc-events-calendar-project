@@ -66,6 +66,15 @@ const toApiBody = (event: NewEvent) => ({
   end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
 })
 
+const uploadFlyer = async (file: File): Promise<string> => {
+  const body = new FormData()
+  body.append('flyer', file)
+  const res = await fetch('/api/flyers', { method: 'POST', body })
+  if (!res.ok) throw new Error('Flyer upload failed')
+  const { url } = await res.json()
+  return url as string
+}
+
 // Dynamically import Leaflet map
 const MapView = dynamic(() => import("./map/mapView"), {
    ssr: false,
@@ -204,14 +213,17 @@ export default function Home() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadEvents()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [appliedSearch, appliedCollege, appliedEventType, appliedFood])
 
   const handleSubmitEvent = async (event: NewEvent) => {
+    const flyer_url = event.flyer ? await uploadFlyer(event.flyer) : null
     const res = await fetch('/api/events', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(toApiBody(event)),
+      body: JSON.stringify({ ...toApiBody(event), flyer_url }),
     })
     if (!res.ok) throw new Error('Failed to save event')
     await loadEvents()
@@ -219,10 +231,15 @@ export default function Home() {
 
   const handleSaveEdit = async (event: NewEvent) => {
     if (!editingEvent) return
+    const flyer_url = event.flyer
+      ? await uploadFlyer(event.flyer)
+      : event.removeFlyer
+        ? null
+        : editingEvent.flyer_url ?? null
     const res = await fetch(`/api/events/${editingEvent.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(toApiBody(event)),
+      body: JSON.stringify({ ...toApiBody(event), flyer_url }),
     })
     if (!res.ok) throw new Error('Failed to update event')
     await loadEvents()
@@ -537,7 +554,7 @@ export default function Home() {
           )}
 
           {/* MapView Component */}
-          <div ref={mapSectionRef}>
+          <div ref={mapSectionRef} className="relative z-0 isolate">
             <MapView destination={destination}/>
           </div>
           
