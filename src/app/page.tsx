@@ -540,8 +540,8 @@ export default function Home() {
           <div ref={mapSectionRef}>
             <MapView destination={destination}/>
           </div>
-
-        </div>      
+          
+        </div>
       </main>
     </div>
   )
