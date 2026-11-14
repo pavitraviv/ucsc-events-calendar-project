@@ -13,8 +13,10 @@ export async function GET(request: Request) {
   let query = supabase.from('events').select('*')
 
   if (search) {
-    query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`)
+    const sanitizedSearch = search.trim().replace(/[%_]/g, '')
+    query = query.or(`title.ilike.%${sanitizedSearch}%,description.ilike.%${sanitizedSearch}%`)
   }
+
   if (college) {
     query = query.eq('college', college)
   }
@@ -27,6 +29,14 @@ export async function GET(request: Request) {
 
   const { data, error } = await query.order('start_time')
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+
+  if (!data || data.length === 0) {
+    return NextResponse.json({
+      events: [],
+      message: "No similar events exist matching your search criteria."
+    }, { status: 404 })
+  }
+  
   return NextResponse.json(data)
 }
 

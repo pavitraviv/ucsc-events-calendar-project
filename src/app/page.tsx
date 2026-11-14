@@ -209,7 +209,11 @@ export default function Home() {
     if (appliedFood) params.append('food', appliedFood)
 
     const res = await fetch(`/api/events?${params.toString()}`)
-    if (res.ok) setEvents(await res.json())
+    if (res.ok) {
+      const data = await res.json()
+      // Ensure we always set an array to events state
+      setEvents(Array.isArray(data) ? data : data.events || [])
+    }
   }
 
   useEffect(() => {
@@ -489,6 +493,12 @@ export default function Home() {
             <p role="status" className="mb-4 rounded-lg bg-slate-100 p-3 text-sm text-slate-700">
               {sharedEventMessage}
             </p>
+          )}
+
+          {events.length === 0 && (appliedSearch || appliedCollege || appliedEventType || appliedFood) && (
+                <div className="mb-6 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-sm font-medium text-center">
+                  No similar events exist matching your search criteria.
+                </div>
           )}
 
           {/* FullCalendar Component */}
