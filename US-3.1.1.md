@@ -1,6 +1,6 @@
 ---
 id: US-3.1.1
-story: US-1
+story: US-3.1
 sprint: 3
 assignee: Linse
 estimate_hours: 3
