@@ -201,21 +201,37 @@ export default function Home() {
 
   const calendarEvents = process.env.NODE_ENV === 'development' ? [...events, testEvent] : events
 
+  const [noResults, setNoResults] = useState(false)
   const loadEvents = async () => {
     const params = new URLSearchParams()
-    if (appliedSearch) params.append('search', appliedSearch)
+    if (searchQuery) params.append('search', searchQuery) // Uses searchQuery directly
     if (appliedCollege) params.append('college', appliedCollege)
     if (appliedEventType) params.append('event_type', appliedEventType)
     if (appliedFood) params.append('food', appliedFood)
 
     const res = await fetch(`/api/events?${params.toString()}`)
-    if (res.ok) setEvents(await res.json())
+    
+    if (res.status === 404 || !res.ok) {
+      setEvents([])
+      setNoResults(true)
+      return
+    }
+
+    const data = await res.json()
+    const eventList = Array.isArray(data) ? data : data.events || []
+    
+    setEvents(eventList)
+    setNoResults(eventList.length === 0 && (Boolean(searchQuery) || Boolean(appliedCollege) || Boolean(appliedEventType) || Boolean(appliedFood)))
   }
 
+  
+
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadEvents()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const timer = setTimeout(() => {
+      loadEvents()
+    }, 300) // 300ms debounce for typing
+
+    return () => clearTimeout(timer)
   }, [appliedSearch, appliedCollege, appliedEventType, appliedFood])
 
   const handleSubmitEvent = async (event: NewEvent) => {
@@ -360,109 +376,147 @@ export default function Home() {
                   </div>
                 )}
 
-              {/* Search Bar & Expandable Filter Container */}
-              <div className="relative w-full sm:w-72" ref={filterRef}>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {/* Search Bar & Filter Toggle Container */}
+              <div className="relative w-full sm:w-80" ref={filterRef}>
+                <div className="flex items-center bg-slate-100 rounded-full border border-slate-300 shadow-sm overflow-hidden p-1">
+                  
+                  {/* Search Input Section */}
+                  <div className="flex items-center flex-1 pl-3">
+                    <svg className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
-                  </span>
-                  <input
-                    type="text"
-                    placeholder="Search events..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onFocus={() => setIsFilterOpen(true)}
-                    className="w-full pl-10 pr-4 py-2 bg-slate-100 rounded-full text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
-                  />
+                    <input
+                      type="text"
+                      placeholder="Search events..."
+                      value={searchQuery}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setSearchQuery(val);
+                        // Optional: if you want it to search instantly as you type/backspace, 
+                        // you can call loadEvents() or let your useEffect handle it!
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          loadEvents()
+                          setIsFilterOpen(false)
+                        }
+                      }}
+                      className="w-full bg-transparent text-sm text-slate-700 focus:outline-none py-1.5"
+                    />
+                  </div>
+
+                  {/* Filter Button Toggle with Dynamic Arrow */}
+                  <button
+                    onClick={() => setIsFilterOpen(!isFilterOpen)}
+                    className="flex items-center gap-1.5 px-4 py-1.5 bg-[#101840] text-white rounded-full text-xs font-semibold hover:bg-[#1d296b] transition ml-1"
+                  >
+                    Filters 
+                    <span>{isFilterOpen ? '▲' : '▼'}</span>
+                  </button>
                 </div>
 
-                {/* Expandable Filter Panel */}
+                {/* Expandable Filter Popover Menu */}
                 {isFilterOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 z-50">
-                    <div className="flex justify-between items-center mb-3">
-                      <span className="text-xs font-bold uppercase text-slate-500 tracking-wider">Filters</span>
-                      <button onClick={() => setIsFilterOpen(false)} className="text-slate-400 hover:text-slate-600 text-xs font-bold">✕ Close</button>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div>
-                        <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">College</label>
-                        <select
-                          value={collegeFilter}
-                          onChange={(e) => setCollegeFilter(e.target.value)}
-                          className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
-                        >
-                          <option value="Not college-specific">Not college-specific ({calendarEvents.filter(e => e.college === 'Not college-specific').length})</option>
-                          <option value="Cowell">Cowell ({calendarEvents.filter(e => e.college === 'Cowell').length})</option>
-                          <option value="Stevenson">Stevenson ({calendarEvents.filter(e => e.college === 'Stevenson').length})</option>
-                          <option value="Crown">Crown ({calendarEvents.filter(e => e.college === 'Crown').length})</option>
-                          <option value="Merrill">Merrill ({calendarEvents.filter(e => e.college === 'Merrill').length})</option>
-                          <option value="Porter">Porter ({calendarEvents.filter(e => e.college === 'Porter').length})</option>
-                          <option value="Kresge">Kresge ({calendarEvents.filter(e => e.college === 'Kresge').length})</option>
-                          <option value="Oakes">Oakes ({calendarEvents.filter(e => e.college === 'Oakes').length})</option>
-                          <option value="Rachel Carson">Rachel Carson ({calendarEvents.filter(e => e.college === 'Rachel Carson').length})</option>
-                          <option value="College Nine">College Nine ({calendarEvents.filter(e => e.college === 'College Nine').length})</option>
-                          <option value="John R. Lewis">John R. Lewis ({calendarEvents.filter(e => e.college === 'John R. Lewis').length})</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Event Type</label>
-                        <select
-                          value={eventTypeFilter}
-                          onChange={(e) => setEventTypeFilter(e.target.value)}
-                          className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
-                        >
-                          <option value="Social">Social ({calendarEvents.filter(e => e.event_type === 'Social').length})</option>
-                          <option value="Academic">Academic ({calendarEvents.filter(e => e.event_type === 'Academic').length})</option>
-                          <option value="Career">Career ({calendarEvents.filter(e => e.event_type === 'Career').length})</option>
-                          <option value="Club">Club ({calendarEvents.filter(e => e.event_type === 'Club').length})</option>
-                          <option value="Arts">Arts ({calendarEvents.filter(e => e.event_type === 'Arts').length})</option>
-                          <option value="Sports">Sports ({calendarEvents.filter(e => e.event_type === 'Sports').length})</option>
-                          <option value="Other">Other ({calendarEvents.filter(e => e.event_type === 'Other').length})</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold uppercase text-slate-600 mb-1">Food</label>
-                        <select
-                          value={foodFilter}
-                          onChange={(e) => setFoodFilter(e.target.value)}
-                          className="w-full p-2 text-sm border border-slate-300 rounded-md bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
-                        >
-                          <option value="true">Free Food Provided ({calendarEvents.filter(e => e.food === true).length})</option>
-                          <option value="false">No Food ({calendarEvents.filter(e => e.food === false).length})</option>
-                        </select>
-                      </div>
-
-                      {/* Apply Filter Button */}
-                      <button
-                        onClick={() => {
-                          setAppliedSearch(searchQuery)
-                          setAppliedCollege(collegeFilter)
-                          setAppliedEventType(eventTypeFilter)
-                          setAppliedFood(foodFilter)
-                          setIsFilterOpen(false)
-                        }}
-                        className="w-full mt-2 py-2 bg-[#101840] text-white rounded-md text-xs font-semibold uppercase tracking-wider hover:bg-slate-800 transition"
-                      >
-                        Apply Filter(s)
-                      </button>
-
-                      {(appliedSearch || appliedCollege || appliedEventType || appliedFood) && (
+                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-5 z-50">
+                    
+                    {/* Header with FILTERS title, Clear All, and Close */}
+                    <div className="flex justify-between items-center mb-4">
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-xs font-bold text-slate-500 tracking-wider">FILTERS</h3>
                         <button
                           onClick={() => {
-                            setSearchQuery(''); setCollegeFilter(''); setEventTypeFilter(''); setFoodFilter('');
-                            setAppliedSearch(''); setAppliedCollege(''); setAppliedEventType(''); setAppliedFood('');
+                            setSearchQuery("")
+                            setCollegeFilter("")
+                            setEventTypeFilter("")
+                            setFoodFilter("")
+                            setAppliedCollege("")
+                            setAppliedEventType("")
+                            setAppliedFood("")
+                            // Instantly reload with clean params
+                            setTimeout(() => loadEvents(), 0)
                           }}
-                          className="w-full text-center mt-1 text-xs text-indigo-600 underline font-semibold hover:text-indigo-800"
+                          className="text-[10px] text-blue-600 hover:underline font-semibold"
                         >
-                          Clear All Filters & Search
+                          Clear All
                         </button>
-                      )}
+                      </div>
+                      <button 
+                        onClick={() => setIsFilterOpen(false)}
+                        className="text-xs text-slate-400 hover:text-slate-600 font-semibold"
+                      >
+                        ✕ Close
+                      </button>
                     </div>
+
+                    {/* College Filter */}
+                    <div className="mb-4">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">COLLEGE</label>
+                      <select
+                        value={collegeFilter}
+                        onChange={(e) => setCollegeFilter(e.target.value)}
+                        className="w-full p-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                      >
+                        <option value="">Not college-specific ({calendarEvents.filter(e => !e.college).length})</option>
+                        <option value="Cowell">Cowell ({calendarEvents.filter(e => e.college === 'Cowell').length})</option>
+                        <option value="Stevenson">Stevenson ({calendarEvents.filter(e => e.college === 'Stevenson').length})</option>
+                        <option value="Crown">Crown ({calendarEvents.filter(e => e.college === 'Crown').length})</option>
+                        <option value="Merrill">Merrill ({calendarEvents.filter(e => e.college === 'Merrill').length})</option>
+                        <option value="Porter">Porter ({calendarEvents.filter(e => e.college === 'Porter').length})</option>
+                        <option value="Kresge">Kresge ({calendarEvents.filter(e => e.college === 'Kresge').length})</option>
+                        <option value="Oakes">Oakes ({calendarEvents.filter(e => e.college === 'Oakes').length})</option>
+                        <option value="Rachel Carson">Rachel Carson ({calendarEvents.filter(e => e.college === 'Rachel Carson').length})</option>
+                        <option value="College Nine">College Nine ({calendarEvents.filter(e => e.college === 'College Nine').length})</option>
+                        <option value="John R. Lewis">John R. Lewis ({calendarEvents.filter(e => e.college === 'John R. Lewis').length})</option>
+                      </select>
+                    </div>
+
+                    {/* Event Type Filter */}
+                    <div className="mb-4">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">EVENT TYPE</label>
+                      <select
+                        value={eventTypeFilter}
+                        onChange={(e) => setEventTypeFilter(e.target.value)}
+                        className="w-full p-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                      >
+                        <option value="">All Event Types</option>
+                        <option value="Social">Social ({calendarEvents.filter(e => e.event_type === 'Social').length})</option>
+                        <option value="Academic">Academic ({calendarEvents.filter(e => e.event_type === 'Academic').length})</option>
+                        <option value="Career">Career ({calendarEvents.filter(e => e.event_type === 'Career').length})</option>
+                        <option value="Club">Club ({calendarEvents.filter(e => e.event_type === 'Club').length})</option>
+                        <option value="Arts">Arts ({calendarEvents.filter(e => e.event_type === 'Arts').length})</option>
+                        <option value="Sports">Sports ({calendarEvents.filter(e => e.event_type === 'Sports').length})</option>
+                        <option value="Other">Other ({calendarEvents.filter(e => e.event_type === 'Other').length})</option>
+                      </select>
+                    </div>
+
+                    {/* Food Filter */}
+                    <div className="mb-5">
+                      <label className="block text-xs font-bold text-slate-700 mb-1.5">FOOD</label>
+                      <select
+                        value={foodFilter}
+                        onChange={(e) => setFoodFilter(e.target.value)}
+                        className="w-full p-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#101840]"
+                      >
+                        <option value="">Any Food Status</option>
+                        <option value="true">Free Food Provided ({calendarEvents.filter(e => e.food === true).length})</option>
+                        <option value="false">No Free Food ({calendarEvents.filter(e => e.food === false).length})</option>
+                      </select>
+                    </div>
+
+                    {/* Apply Button */}
+                    <button
+                      onClick={() => {
+                        setAppliedSearch(searchQuery)
+                        setAppliedCollege(collegeFilter)
+                        setAppliedEventType(eventTypeFilter)
+                        setAppliedFood(foodFilter)
+                        setIsFilterOpen(false)
+                        loadEvents()
+                      }}
+                      className="w-full py-2.5 bg-[#101840] text-white rounded-xl text-xs font-bold tracking-wider hover:bg-[#1d296b] transition shadow-md"
+                    >
+                      APPLY FILTER(S)
+                    </button>
                   </div>
                 )}
               </div>
@@ -490,6 +544,12 @@ export default function Home() {
               {sharedEventMessage}
             </p>
           )}
+
+          {noResults && (
+                <div className="mb-6 p-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-sm font-medium text-center">
+                  No similar events exist matching your search criteria.
+                </div>
+              )}
 
           {/* FullCalendar Component */}
           <FullCalendar
