@@ -66,6 +66,7 @@ const toApiBody = (event: NewEvent) => ({
   end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
 })
 
+//upload flyer
 const uploadFlyer = async (file: File): Promise<string> => {
   const body = new FormData()
   body.append('flyer', file)
@@ -235,11 +236,11 @@ export default function Home() {
   }, [appliedSearch, appliedCollege, appliedEventType, appliedFood])
 
   const handleSubmitEvent = async (event: NewEvent) => {
-    const flyer_url = event.flyer ? await uploadFlyer(event.flyer) : null
+    const flyer_url = event.flyer ? await uploadFlyer(event.flyer) : null //upload flyer
     const res = await fetch('/api/events', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...toApiBody(event), flyer_url }),
+      body: JSON.stringify({ ...toApiBody(event), flyer_url }), //flyer url
     })
     if (!res.ok) throw new Error('Failed to save event')
     await loadEvents()
@@ -249,13 +250,13 @@ export default function Home() {
     if (!editingEvent) return
     const flyer_url = event.flyer
       ? await uploadFlyer(event.flyer)
-      : event.removeFlyer
+      : event.removeFlyer //added all flyer components to the save
         ? null
         : editingEvent.flyer_url ?? null
     const res = await fetch(`/api/events/${editingEvent.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...toApiBody(event), flyer_url }),
+      body: JSON.stringify({ ...toApiBody(event), flyer_url }), //added flyer_url
     })
     if (!res.ok) throw new Error('Failed to update event')
     await loadEvents()
@@ -614,7 +615,7 @@ export default function Home() {
           )}
 
           {/* MapView Component */}
-          <div ref={mapSectionRef} className="relative z-0 isolate">
+          <div ref={mapSectionRef} className="relative z-0 isolate"> 
             <MapView destination={destination}/>
           </div>
           

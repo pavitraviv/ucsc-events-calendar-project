@@ -6,7 +6,7 @@ assignee: Angelica
 estimate_hours: 2
 ---
 
-# Adding Flyers to Posting/Editing and Calendar View
+# Adding Flyers to a Post, Editing View, and Calendar View
 
 ## Description
 Serves US-3.3. This task covers adding an option to upload/remove a flyer to an event posting. 

@@ -14,7 +14,7 @@ export type NewEvent = {
   description: string
   food: boolean
   flyer: File | null
-  removeFlyer?: boolean
+  removeFlyer?: boolean //remove flyer
 }
 
 const emptyEvent: NewEvent = {
@@ -49,18 +49,18 @@ type Props = {
   const [preview, setPreview] = useState<string | null>(existingFlyerUrl ?? null)
   const handleFlyer = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null
-    if (file && file.size > 4 * 1024 * 1024) {
+    if (file && file.size > 4 * 1024 * 1024) { //flyer must be smaller than 5MB
       setError('The flyer has to be smaller than 5 MB.')
       e.target.value = ''
       return
     }
     setError('')
-    setForm({ ...form, flyer: file, removeFlyer: false })
-    setChanged(true)
+    setForm({ ...form, flyer: file, removeFlyer: false }) //flyer can be removed
+    setChanged(true) 
     setPreview(file ? URL.createObjectURL(file) : null)
   }
 
-    const handleRemoveFlyer = () => {
+    const handleRemoveFlyer = () => { //removeflyer function
       setForm({ ...form, flyer: null, removeFlyer: true })
       setChanged(true)
       setPreview(null)
@@ -182,8 +182,8 @@ type Props = {
             <input id="flyer" type="file" accept="image/*" onChange={handleFlyer}
               className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-full file:border-0 file:bg-[#101840] file:px-4 file:py-2 file:text-sm file:font-bold file:text-amber-400 hover:file:bg-[#1d296b]" />
             {preview && (
-              <div className="mt-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+              <div className="mt-3"> {/*added new element*/}
+                {/* eslint-disable-next-line @next/next/no-img-element */} 
                 <img src={preview} alt="Flyer preview"
                   className="max-h-64 rounded-lg border border-slate-200" />
                 <button type="button" onClick={handleRemoveFlyer}
@@ -225,3 +225,5 @@ type Props = {
     </div>
   )
 }
+
+//want edits to show up in PR for US-3.3.1
