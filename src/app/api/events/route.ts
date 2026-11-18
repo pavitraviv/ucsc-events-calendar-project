@@ -3,6 +3,8 @@ import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
 
+//want to show code in PR
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const search = searchParams.get('search')
@@ -58,7 +60,7 @@ export async function POST(req: Request) {
         food: Boolean(body.food),
         start_time: body.start_time,
         end_time: body.end_time,
-        flyer_url: body.flyer_url || null,
+        flyer_url: body.flyer_url || null,  //created during this task
         created_by: session.user.id,
     })
 

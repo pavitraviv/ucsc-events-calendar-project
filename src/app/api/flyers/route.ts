@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
-import { randomUUID } from 'crypto'
+import { randomUUID } from 'crypto' 
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
 
-const MAX_BYTES = 4 * 1024 * 1024
+const MAX_BYTES = 4 * 1024 * 1024 
 const TYPES: Record<string, string> = {
-  'image/png': 'png',
-  'image/jpeg': 'jpg',
-  'image/webp': 'webp',
+  'image/png': 'png', 
+  'image/jpeg': 'jpg', 
+  'image/webp': 'webp', 
   'image/gif': 'gif',
 }
 
@@ -40,3 +40,5 @@ export async function POST(req: Request) {
   const { data } = supabase.storage.from('flyers').getPublicUrl(path)
   return NextResponse.json({ url: data.publicUrl })
 }
+
+//whole file was made during US-3.3.1

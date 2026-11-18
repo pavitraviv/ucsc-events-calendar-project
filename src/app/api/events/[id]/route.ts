@@ -55,9 +55,9 @@ export async function PATCH(req: Request, { params }: Params) {
   // Remember the current flyer so its file can be deleted if it's replaced or removed
   const { data: current } = await supabase
     .from('events')
-    .select('flyer_url')
-    .eq('id', id)
-    .eq('created_by', user.id)
+    .select('flyer_url') 
+    .eq('id', id) 
+    .eq('created_by', user.id) 
     .maybeSingle()
 
   const { data, error } = await supabase
@@ -82,9 +82,10 @@ export async function PATCH(req: Request, { params }: Params) {
   if (!data) return NextResponse.json({ error: 'Event not found or not yours' }, { status: 404 })
 
   // The event saved, so now it's safe to delete the old flyer file
-  if (current?.flyer_url && current.flyer_url !== data.flyer_url) {
-    await deleteFlyerFile(current.flyer_url, user.id)
+  if (current?.flyer_url && current.flyer_url !== data.flyer_url) { 
+    await deleteFlyerFile(current.flyer_url, user.id) 
   }
+
   return NextResponse.json(data)
 }
 
@@ -105,6 +106,8 @@ export async function DELETE(_req: Request, { params }: Params) {
   if (!data) return NextResponse.json({ error: 'Event not found or not yours' }, { status: 404 })
 
   // Deleting an event also deletes its flyer file
-  await deleteFlyerFile(data.flyer_url, user.id)
+  await deleteFlyerFile(data.flyer_url, user.id) 
   return NextResponse.json({ deleted: true })
 }
+
+//want changes for US-3.3.1 to show up for PR
