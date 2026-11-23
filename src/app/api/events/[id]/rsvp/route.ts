@@ -1,0 +1,53 @@
+import { NextResponse } from 'next/server'
+import { headers } from 'next/headers'
+import { auth } from '@/lib/auth'
+import { supabase } from '@/lib/supabase'
+import { validateRsvp } from '@/lib/rsvp'
+
+type Params = { params: Promise<{ id: string }> }
+
+export async function POST(req: Request, { params }: Params) {
+  const { id } = await params
+  const session = await auth.api.getSession({ headers: await headers() })
+  if (!session) {
+    return NextResponse.json({ error: 'Sign in to RSVP' }, { status: 401 })
+  }
+
+  const body = await req.json().catch(() => ({}))
+  const input = {
+    firstName: String(body.first_name ?? ''),
+    lastName: String(body.last_name ?? ''),
+    studentId: String(body.student_id ?? ''),
+  }
+  const problem = validateRsvp(input)
+  if (problem) return NextResponse.json({ error: problem }, { status: 400 })
+
+  const { data: event, error: eventError } = await supabase
+    .from('events')
+    .select('id, rsvp_enabled')
+    .eq('id', id)
+    .maybeSingle()
+  if (eventError) return NextResponse.json({ error: eventError.message }, { status: 500 })
+  if (!event) return NextResponse.json({ error: 'Event not found' }, { status: 404 })
+  if (!event.rsvp_enabled) {
+    return NextResponse.json({ error: 'This event does not take RSVPs' }, { status: 400 })
+  }
+
+  const { error } = await supabase.from('rsvps').insert({
+    event_id: event.id,
+    user_id: session.user.id,
+    first_name: input.firstName.trim(),
+    last_name: input.lastName.trim(),
+    student_id: input.studentId.trim(),
+  })
+
+  if (error) {
+    // 23505 = the database's "already exists" error, from the unique rule
+    if (error.code === '23505') {
+      return NextResponse.json({ error: 'You already RSVPed to this event.' }, { status: 409 })
+    }
+    return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+
+  return NextResponse.json({ rsvped: true }, { status: 201 })
+}

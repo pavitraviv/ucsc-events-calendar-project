@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import RsvpSection from '@/app/RsvpSection'
 
 export type CalendarEvent = {
   id: string | number
@@ -13,6 +14,7 @@ export type CalendarEvent = {
   college?: string | null
   event_type?: string | null
   food?: boolean | null
+  rsvp_enabled?: boolean | null
   created_by?: string | null
   latitude?: number | null
   longitude?: number | null
@@ -152,7 +154,7 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
             <dd>{formatDateTime(event.end_time)}</dd>
           </div>
         </dl>
-
+        {event.rsvp_enabled && <RsvpSection eventId={event.id} />}
         <div className="mt-6 border-t border-slate-200 pt-5">
           <button
             type="button"

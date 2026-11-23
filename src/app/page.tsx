@@ -50,6 +50,7 @@ const toFormEvent = (event: CalendarEvent): NewEvent => {
     eventType: event.event_type ?? '',
     description: event.description ?? '',
     food: event.food ?? false,
+    rsvpEnabled: event.rsvp_enabled ?? false,
     flyer: null,
   }
 }
@@ -62,6 +63,7 @@ const toApiBody = (event: NewEvent) => ({
   college: event.college,
   event_type: event.eventType,
   food: event.food,
+  rsvp_enabled: event.rsvpEnabled,
   start_time: new Date(`${event.date}T${event.startTime}`).toISOString(),
   end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
 })
