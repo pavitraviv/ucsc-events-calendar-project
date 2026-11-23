@@ -13,13 +13,14 @@ export type NewEvent = {
   eventType: string
   description: string
   food: boolean
+  rsvpEnabled: boolean
   flyer: File | null
   removeFlyer?: boolean //remove flyer
 }
 
 const emptyEvent: NewEvent = {
   title: '', date: '', startTime: '', endTime: '', location: '',
-  college: '', eventType: '', description: '', food: false, flyer: null,
+  college: '', eventType: '', description: '', food: false, flyer: null, rsvpEnabled: false,
 }
 
 const colleges = ['Not college-specific', 'Cowell', 'Stevenson', 'Crown', 'Merrill', 'Porter',
@@ -198,7 +199,11 @@ type Props = {
               onChange={(e) => update('food', e.target.checked)} />
             Food will be provided
           </label>
-
+          <label className="flex items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked={form.rsvpEnabled}
+              onChange={(e) => update('rsvpEnabled', e.target.checked)} />
+            Require RSVP (students enter their name and student ID)
+          </label>
           {error && <p className="text-sm text-red-600">{error}</p>}
 
           <div className="flex items-center justify-between gap-3 pt-2">
