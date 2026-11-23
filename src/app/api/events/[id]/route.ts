@@ -3,6 +3,7 @@ import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
 import { deleteFlyerFile } from '@/lib/flyers'
+import { validateRsvpLimit, parseRsvpLimit } from '@/lib/rsvp'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -52,6 +53,10 @@ export async function PATCH(req: Request, { params }: Params) {
 
   const body = await req.json()
 
+  const limitText = body.rsvp_limit == null ? '' : String(body.rsvp_limit)
+  const limitError = validateRsvpLimit(limitText)
+  if (limitError) return NextResponse.json({ error: limitError }, { status: 400 })
+
   // Remember the current flyer so its file can be deleted if it's replaced or removed
   const { data: current } = await supabase
     .from('events')
@@ -70,6 +75,7 @@ export async function PATCH(req: Request, { params }: Params) {
       event_type: body.event_type || null,
       food: Boolean(body.food),
       rsvp_enabled: Boolean(body.rsvp_enabled),
+      rsvp_limit: body.rsvp_enabled ? parseRsvpLimit(limitText) : null,
       start_time: body.start_time,
       end_time: body.end_time,
       flyer_url: body.flyer_url || null,
