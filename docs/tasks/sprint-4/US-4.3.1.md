@@ -3,7 +3,7 @@ id: US-4.3.1
 story: US-4.3
 sprint: 4
 assignee: Pavitra Vivekanandan
-estimate_hours: 1
+estimate_hours: 2
 ---
 
 # Let posters require RSVPs from students
