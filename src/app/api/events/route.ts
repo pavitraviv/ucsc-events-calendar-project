@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
+import { validateRsvpLimit, parseRsvpLimit } from '@/lib/rsvp'
 
 //want to show code in PR
 
@@ -59,6 +60,7 @@ export async function POST(req: Request) {
         event_type: body.event_type || null,
         food: Boolean(body.food),
         rsvp_enabled: Boolean(body.rsvp_enabled),
+        rsvp_limit: body.rsvp_enabled ? parseRsvpLimit(limitText) : null,
         start_time: body.start_time,
         end_time: body.end_time,
         flyer_url: body.flyer_url || null,  //created during this task

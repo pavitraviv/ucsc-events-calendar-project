@@ -9,6 +9,7 @@ import { authClient } from '@/lib/auth-client'
 import RoleChooser from '@/app/RoleChooser'
 import EventForm, { type NewEvent } from '@/app/EventForm'
 import EventDetails, { type CalendarEvent } from '@/app/EventDetails'
+import { parseRsvpLimit } from '@/lib/rsvp'
 
 // FullCalendar v7 CSS imports
 import '@fullcalendar/react/skeleton.css'
@@ -51,6 +52,7 @@ const toFormEvent = (event: CalendarEvent): NewEvent => {
     description: event.description ?? '',
     food: event.food ?? false,
     rsvpEnabled: event.rsvp_enabled ?? false,
+    rsvpLimit: event.rsvp_limit != null ? String(event.rsvp_limit) : '',
     flyer: null,
   }
 }
@@ -64,6 +66,7 @@ const toApiBody = (event: NewEvent) => ({
   event_type: event.eventType,
   food: event.food,
   rsvp_enabled: event.rsvpEnabled,
+  rsvp_limit: event.rsvpEnabled ? parseRsvpLimit(event.rsvpLimit) : null,
   start_time: new Date(`${event.date}T${event.startTime}`).toISOString(),
   end_time: new Date(`${event.date}T${event.endTime}`).toISOString(),
 })

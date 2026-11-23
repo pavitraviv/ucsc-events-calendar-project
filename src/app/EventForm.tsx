@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { VENUE_NAMES, findVenue } from '@/lib/venues'
+import { validateRsvpLimit } from '@/lib/rsvp'
 
 export type NewEvent = {
   title: string
@@ -14,13 +15,14 @@ export type NewEvent = {
   description: string
   food: boolean
   rsvpEnabled: boolean
+  rsvpLimit: string
   flyer: File | null
   removeFlyer?: boolean //remove flyer
 }
 
 const emptyEvent: NewEvent = {
   title: '', date: '', startTime: '', endTime: '', location: '',
-  college: '', eventType: '', description: '', food: false, flyer: null, rsvpEnabled: false,
+  college: '', eventType: '', description: '', food: false, flyer: null, rsvpEnabled: false, rsvpLimit: '',
 }
 
 const colleges = ['Not college-specific', 'Cowell', 'Stevenson', 'Crown', 'Merrill', 'Porter',
@@ -73,6 +75,11 @@ type Props = {
     e.preventDefault()
     if (form.endTime <= form.startTime) {
       setError('End time has to be after the start time.')
+      return
+    }
+    const limitError = form.rsvpEnabled ? validateRsvpLimit(form.rsvpLimit) : null
+    if (limitError) {
+      setError(limitError)
       return
     }
     setSaving(true)
@@ -205,7 +212,14 @@ type Props = {
             Require RSVP (students enter their name and student ID)
           </label>
           {error && <p className="text-sm text-red-600">{error}</p>}
-
+          {form.rsvpEnabled && (
+            <div>
+              <label htmlFor="rsvpLimit" className={labelClass}>RSVP limit</label>
+              <input id="rsvpLimit" inputMode="numeric" placeholder="Leave blank for no limit"
+                className={inputClass}
+                value={form.rsvpLimit} onChange={(e) => update('rsvpLimit', e.target.value)} />
+            </div>
+          )}
           <div className="flex items-center justify-between gap-3 pt-2">
             {isEditing && onDelete ? (
               <button type="button" onClick={handleDelete} disabled={saving}

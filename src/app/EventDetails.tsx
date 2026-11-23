@@ -15,6 +15,7 @@ export type CalendarEvent = {
   event_type?: string | null
   food?: boolean | null
   rsvp_enabled?: boolean | null
+  rsvp_limit?: number | null
   created_by?: string | null
   latitude?: number | null
   longitude?: number | null

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import { auth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
-import { validateRsvp } from '@/lib/rsvp'
+import { validateRsvp, isEventFull } from '@/lib/rsvp'
 
 type Params = { params: Promise<{ id: string }> }
 
@@ -24,13 +24,23 @@ export async function POST(req: Request, { params }: Params) {
 
   const { data: event, error: eventError } = await supabase
     .from('events')
-    .select('id, rsvp_enabled')
+    .select('id, rsvp_enabled, rsvp_limit')
     .eq('id', id)
     .maybeSingle()
   if (eventError) return NextResponse.json({ error: eventError.message }, { status: 500 })
   if (!event) return NextResponse.json({ error: 'Event not found' }, { status: 404 })
   if (!event.rsvp_enabled) {
     return NextResponse.json({ error: 'This event does not take RSVPs' }, { status: 400 })
+  }
+  if (event.rsvp_limit != null) {
+    const { count, error: countError } = await supabase
+      .from('rsvps')
+      .select('id', { count: 'exact', head: true })
+      .eq('event_id', event.id)
+    if (countError) return NextResponse.json({ error: countError.message }, { status: 500 })
+    if (isEventFull(count ?? 0, event.rsvp_limit)) {
+      return NextResponse.json({ error: 'This event is full.' }, { status: 409 })
+    }
   }
 
   const { error } = await supabase.from('rsvps').insert({
