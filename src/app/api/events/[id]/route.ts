@@ -69,6 +69,7 @@ export async function PATCH(req: Request, { params }: Params) {
       college: body.college || null,
       event_type: body.event_type || null,
       food: Boolean(body.food),
+      rsvp_enabled: Boolean(body.rsvp_enabled),
       start_time: body.start_time,
       end_time: body.end_time,
       flyer_url: body.flyer_url || null,
