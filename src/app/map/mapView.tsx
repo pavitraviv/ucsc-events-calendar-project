@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+'use client'
+
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -54,9 +56,24 @@ function DestinationMarker({ destination }: { destination: MapDestination }) {
 }
 
 export default function MapView({ destination }: { destination?: MapDestination | null }) {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+    return () => setMounted(false) // page hidden/unmounted → tear the map down
+  }, [])
+
+  if (!mounted) {
+    return <div className="mx-auto max-w-3xl w-full p-4" style={{ height: "500px" }} />
+  }
+
   return (
-    <main className="mx-auto max-w-3xl w-full p-4">
-      <MapContainer center={CAMPUS_CENTER} zoom={14} style={{ height: "500px", width: "100%" }}>
+    <div className="mx-auto max-w-3xl w-full p-4">
+      <MapContainer
+        center={CAMPUS_CENTER}
+        zoom={14}
+        style={{ height: "500px", width: "100%" }}
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -72,6 +89,6 @@ export default function MapView({ destination }: { destination?: MapDestination 
           </Marker>
         )}
       </MapContainer>
-    </main>
-  );
+    </div>
+  )
 }
