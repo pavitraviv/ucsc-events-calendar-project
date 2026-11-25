@@ -326,7 +326,7 @@ export default function Home() {
       <RoleChooser />
 
       {/*Side Hamburger Menu*/}
-      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} isPoster={isPoster} />
 
       {/* Top Navigation Bar (UCSC Navy & Gold) */}
       <header className="bg-[#101840] text-white px-6 py-4 flex justify-between items-center shadow-md">

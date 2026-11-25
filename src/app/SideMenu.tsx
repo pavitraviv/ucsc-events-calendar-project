@@ -3,13 +3,24 @@
 import Link from 'next/link'
 import { useEffect } from 'react'
 
-const links = [
+type NavLink = { href: string; label: string; posterOnly?: boolean }
+
+const links: NavLink[] = [
   { href: '/', label: 'Calendar' },
   { href: '/request', label: 'Request an Event' },
   { href: '/feedback', label: 'Feedback' },
+  { href: '/posterRequests', label: 'Event Requests', posterOnly: true },
 ]
 
-export default function SideMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function SideMenu({
+  open,
+  onClose,
+  isPoster = false,
+}: {
+  open: boolean
+  onClose: () => void
+  isPoster?: boolean
+}) {
   // Close with the Escape key
   useEffect(() => {
     if (!open) return
@@ -19,6 +30,8 @@ export default function SideMenu({ open, onClose }: { open: boolean; onClose: ()
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open, onClose])
+
+  const visibleLinks = links.filter((link) => !link.posterOnly || isPoster)
 
   return (
     <>
@@ -50,7 +63,7 @@ export default function SideMenu({ open, onClose }: { open: boolean; onClose: ()
         </div>
 
         <ul className="p-4 flex flex-col gap-1">
-          {links.map((link) => (
+          {visibleLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
