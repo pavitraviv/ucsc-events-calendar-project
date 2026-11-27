@@ -7,6 +7,7 @@ type NavLink = { href: string; label: string; posterOnly?: boolean }
 
 const links: NavLink[] = [
   { href: '/', label: 'Calendar' },
+  { href: '/your-events', label:'Your Events'},
   { href: '/request', label: 'Request an Event' },
   { href: '/feedback', label: 'Feedback' },
   { href: '/posterRequests', label: 'Event Requests', posterOnly: true },
