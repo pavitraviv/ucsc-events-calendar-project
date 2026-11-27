@@ -83,12 +83,6 @@ const uploadFlyer = async (file: File): Promise<string> => {
   return url as string
 }
 
-// Dynamically import Leaflet map
-const MapView = dynamic(() => import("./map/mapView"), {
-   ssr: false,
-   loading: () => <p className="text-slate-500 text-center py-12">Loading map...</p>
-})
-
 export default function Home() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const calendarRef = useRef<any>(null)
@@ -629,13 +623,7 @@ export default function Home() {
               onClose={closeEventDetails}
               onGetDirections={handleGetDirections}
             />
-          )}
-
-          {/* MapView Component */}
-          <div ref={mapSectionRef} className="relative z-0 isolate"> 
-            <MapView destination={destination}/>
-          </div>
-          
+          )}          
         </div>
       </main>
     </div>

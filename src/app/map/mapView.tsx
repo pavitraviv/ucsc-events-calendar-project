@@ -29,9 +29,13 @@ function DestinationMarker({ destination }: { destination: MapDestination }) {
   const position = destination.coords ?? CAMPUS_CENTER;
 
   useEffect(() => {
-    map.flyTo(position, destination.coords ? 17 : 15);
-    const t = setTimeout(() => markerRef.current?.openPopup(), 400);
-    return () => clearTimeout(t);
+    map.setView(position, destination.coords ? 17 : 15);
+    const resizeTimer = setTimeout(() => map.invalidateSize(), 100);
+    const popupTimer = setTimeout(() => markerRef.current?.openPopup(), 300);
+    return () => {
+      clearTimeout(resizeTimer);
+      clearTimeout(popupTimer);
+    };
   }, [map, position, destination.coords]);
 
   const mapsUrl = destination.coords
@@ -63,16 +67,20 @@ export default function MapView({ destination }: { destination?: MapDestination 
     return () => setMounted(false) // page hidden/unmounted → tear the map down
   }, [])
 
+  const initialCenter = destination?.coords ?? CAMPUS_CENTER;
+  const initialZoom = destination?.coords ? 17 : 15;
+
   if (!mounted) {
-    return <div className="mx-auto max-w-3xl w-full p-4" style={{ height: "500px" }} />
+    return <div className="w-full my-3 rounded-xl bg-slate-100" style={{ height: "200px" }} />
   }
 
   return (
-    <div className="mx-auto max-w-3xl w-full p-4">
+    <div className="w-full my-3 rounded-xl overflow-hidden border border-slate-200 relative z-0">
       <MapContainer
-        center={CAMPUS_CENTER}
-        zoom={14}
-        style={{ height: "500px", width: "100%" }}
+        center={initialCenter}
+        zoom={initialZoom}
+        scrollWheelZoom={false}
+        style={{ height: "200px", width: "100%" }}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

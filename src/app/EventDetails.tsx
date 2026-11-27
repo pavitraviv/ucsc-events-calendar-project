@@ -2,6 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react'
 import RsvpSection from '@/app/RsvpSection'
+import dynamic from 'next/dynamic'
+import { CAMPUS_CENTER, findVenue, type LatLng } from '@/lib/venues'
+import type { MapDestination } from '@/app/map/mapView'
+
+const MapView = dynamic(() => import('@/app/map/mapView'), {
+  ssr: false,
+  loading: () => (
+    <div className="mt-4 h-48 w-full animate-pulse rounded-xl bg-slate-100 flex items-center justify-center text-xs text-slate-400">
+      Loading map...
+    </div>
+  ),
+})
 
 export type CalendarEvent = {
   id: string | number
@@ -44,11 +56,63 @@ function formatDateTime(value: string | null) {
   })
 }
 
+function getEventDestination(event: CalendarEvent, fallbackCoords: LatLng | null): MapDestination {
+  const hasExplicitCoords =
+    typeof event.latitude === 'number' &&
+    typeof event.longitude === 'number' &&
+    !Number.isNaN(event.latitude) &&
+    !Number.isNaN(event.longitude)
+
+  const coords: LatLng | null = hasExplicitCoords
+    ? [event.latitude as number, event.longitude as number]
+    : (event.location ? findVenue(event.location) : null) ?? fallbackCoords
+
+  return {
+    title: event.title,
+    location: event.location?.trim() || 'UC Santa Cruz',
+    coords,
+  }
+}
+
 export default function EventDetails({ event, onClose, onGetDirections }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   // Track copy progress so the popup can show success or a manual-copy option.
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
   const [shareUrl, setShareUrl] = useState('')
+  const [geocodedCoords, setGeocodedCoords] = useState<LatLng | null>(null)
+
+  useEffect(() => {
+    setGeocodedCoords(null)
+
+    const hasExplicitCoords =
+      typeof event.latitude === 'number' &&
+      typeof event.longitude === 'number' &&
+      !Number.isNaN(event.latitude) &&
+      !Number.isNaN(event.longitude)
+
+    if (hasExplicitCoords) return
+
+    const trimmed = event.location?.trim()
+    if (!trimmed || findVenue(trimmed)) return
+
+    const controller = new AbortController()
+    const query = encodeURIComponent(`${trimmed}, Santa Cruz, CA`)
+
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}&limit=1`, {
+      signal: controller.signal,
+    })
+      .then((res) => res.json())
+      .then((results) => {
+        if (Array.isArray(results) && results.length > 0) {
+          setGeocodedCoords([parseFloat(results[0].lat), parseFloat(results[0].lon)])
+        }
+      })
+      .catch(() => {})
+
+    return () => controller.abort()
+  }, [event.id, event.location, event.latitude, event.longitude])
+
+  const destination = getEventDestination(event, geocodedCoords)
 
   const copyLink = async () => {
     // Share only the site address and event ID, leaving out filters and login data.
@@ -182,6 +246,14 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
             </label>
           )}
         </div>
+
+        {/* Map view between Copy link and Get Directions */}
+        {event.location?.trim() && (
+          <div className="mt-4">
+            <MapView destination={destination} />
+          </div>
+        )}
+
         {onGetDirections && event.location?.trim() && (
           <button
             type="button"
@@ -189,7 +261,7 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
               onGetDirections(event)
               dialogRef.current?.close()
             }}
-            className="mt-6 w-full rounded-full bg-[#101840] px-4 py-2.5 text-sm font-bold text-amber-400 transition hover:bg-[#1d296b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840]"
+            className="mt-5 w-full rounded-full bg-[#101840] px-4 py-2.5 text-sm font-bold text-amber-400 transition hover:bg-[#1d296b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840]"
           >
             Get Directions
           </button>

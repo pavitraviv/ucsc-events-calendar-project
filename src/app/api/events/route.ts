@@ -50,6 +50,9 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json()
+  const limitText = body.rsvp_limit == null ? '' : String(body.rsvp_limit)
+  const limitError = validateRsvpLimit(limitText)
+  if (limitError) return NextResponse.json({ error: limitError }, { status: 400 })
   const { data, error } = await supabase
     .from('events')
     .insert({
