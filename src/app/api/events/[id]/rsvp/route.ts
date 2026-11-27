@@ -61,3 +61,53 @@ export async function POST(req: Request, { params }: Params) {
 
   return NextResponse.json({ rsvped: true }, { status: 201 })
 }
+
+export async function GET(_req: Request, { params }: Params) {
+  const { id } = await params
+
+  const { data: event, error: eventError } = await supabase
+    .from('events')
+    .select('id, rsvp_enabled, rsvp_limit, created_by')
+    .eq('id', id)
+    .maybeSingle()
+
+  if (eventError) return NextResponse.json({ error: eventError.message }, { status: 500 })
+  if (!event) return NextResponse.json({ error: 'Event not found' }, { status: 404 })
+
+  const { count, error: countError } = await supabase
+    .from('rsvps')
+    .select('id', { count: 'exact', head: true })
+    .eq('event_id', event.id)
+
+  if (countError) return NextResponse.json({ error: countError.message }, { status: 500 })
+
+  const session = await auth.api.getSession({ headers: await headers() })
+  const isPoster = Boolean(
+    session?.user?.id && event.created_by && String(session.user.id) === String(event.created_by)
+  )
+
+  let guests: Array<{
+    id: string | number
+    first_name: string
+    last_name: string
+    student_id: string
+    created_at?: string
+  }> | null = null
+
+  if (isPoster) {
+    const { data: rows, error: guestsError } = await supabase
+      .from('rsvps')
+      .select('id, first_name, last_name, student_id, created_at')
+      .eq('event_id', event.id)
+      .order('created_at', { ascending: true })
+
+    if (guestsError) return NextResponse.json({ error: guestsError.message }, { status: 500 })
+    guests = rows ?? []
+  }
+
+  return NextResponse.json({
+    count: count ?? 0,
+    rsvpLimit: event.rsvp_limit ?? null,
+    guests,
+  })
+}

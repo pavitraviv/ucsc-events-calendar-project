@@ -219,7 +219,13 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
             <dd>{formatDateTime(event.end_time)}</dd>
           </div>
         </dl>
-        {event.rsvp_enabled && <RsvpSection eventId={event.id} />}
+        {event.rsvp_enabled && (
+          <RsvpSection
+            eventId={event.id}
+            rsvpLimit={event.rsvp_limit ?? null}
+            createdBy={event.created_by ?? null}
+          />
+        )}
         <div className="mt-6 border-t border-slate-200 pt-5">
           <button
             type="button"
