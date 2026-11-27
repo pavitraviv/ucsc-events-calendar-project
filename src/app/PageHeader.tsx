@@ -7,7 +7,6 @@ import ProfileButton from '@/app/ProfileButton'
 import { authClient } from '@/lib/auth-client'
 
 type PageHeaderProps = {
-  /** Optional override, e.g. your-events also treats users with created events as posters */
   isPoster?: boolean
 }
 
