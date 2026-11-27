@@ -122,8 +122,8 @@ describe('Your Events page & menu integration', () => {
     render(<YourEventsPage />)
 
     await waitFor(() => {
-      expect(screen.getByText(/events i've rsvped to \(1\)/i)).toBeInTheDocument()
-      expect(screen.getByText(/events i created \(1\)/i)).toBeInTheDocument()
+      expect(screen.getByText(/events you've rsvped to \(1\)/i)).toBeInTheDocument()
+      expect(screen.getByText(/events you created \(1\)/i)).toBeInTheDocument()
     })
 
     expect(screen.getByText('RSVPed')).toBeInTheDocument()

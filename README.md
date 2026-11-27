@@ -75,6 +75,13 @@ and no team data is changed. Stop any existing server on those ports first.
 Testing real saved events requires `SUPABASE_URL` and
 `SUPABASE_SERVICE_ROLE_KEY` in your local environment.
 
+## Event interest hearts (US-4.4 task 1)
+
+Signed-in users can save or remove interest from event details, independently
+of RSVP. Before using hearts, run
+`supabase/migrations/202611270001_event_interests.sql` once in Supabase, unless
+already applied. See [setup and the coding-review walkthrough](docs/tasks/sprint-4/US-4.4.1.md).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
