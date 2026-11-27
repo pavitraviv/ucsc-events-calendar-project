@@ -1,11 +1,19 @@
+---
+id: US-4.2.2
+story: US-4.2
+sprint: 4
+assignee: Cody
+estimate_hours: 1
+---
+
 # Let attendees submit an event request from the Request an Event page
 
 ## Description
-Attendees need a way to ask for events they would like to see on the calendar. This replaces the embedded Google Form on `/request` with our own form that saves to Supabase. Out of scope: viewing the saved requests, approving or denying them, tying a request to a signed-in user, and spam protection such as rate limiting.
+Serves US-4.2. Attendees need a way to ask for events they would like to see on the calendar. This replaces the embedded Google Form on `/request` with our own form that saves to Supabase. Out of scope: viewing the saved requests, approving or denying them, tying a request to a signed-in user, and spam protection such as rate limiting.
 
 ## Specs
 - The `/request` page shows the shared page header and a form, and no longer embeds the Google Form. The page is in `src/app/request/page.tsx`.
-- The form has a single-select "Event type" list. It starts on a disabled "Select a type..." placeholder, followed by Social, Academic, Career, Club, Arts, Sports, and Other. The options and the description length limit live in `src/lib/eventRequest.ts`.
+- The form has a single-select "Event type" list. It starts on a disabled "Select a type..." placeholder, followed by Social, Academic, Career, Club, Arts, Sports, and Other. The options and the description length limit live in `src/lib/requests.ts`.
 - The form has a "Describe the event" text box limited to 2000 characters, with a live character counter.
 - The submit button is disabled until an event type is chosen and the description has at least one non-whitespace character. It is also disabled while a submission is in progress, and its label changes to "SUBMITTING...".
 - Submitting sends a `POST` to `/api/requests` with `description` and `event_type`. The route is in `src/app/api/requests/route.ts`.
