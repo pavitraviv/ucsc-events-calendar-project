@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import RsvpSection from '@/app/RsvpSection'
 import dynamic from 'next/dynamic'
-import { CAMPUS_CENTER, findVenue, type LatLng } from '@/lib/venues'
+import { findVenue, type LatLng } from '@/lib/venues'
 import type { MapDestination } from '@/app/map/mapView'
 
 const MapView = dynamic(() => import('@/app/map/mapView'), {
@@ -80,6 +80,8 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
   const [shareUrl, setShareUrl] = useState('')
   const [geocodedCoords, setGeocodedCoords] = useState<LatLng | null>(null)
+  const [directionsUrl, setDirectionsUrl] = useState('')
+  const [directionsStatus, setDirectionsStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   useEffect(() => {
     setGeocodedCoords(null)
@@ -113,6 +115,22 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
   }, [event.id, event.location, event.latitude, event.longitude])
 
   const destination = getEventDestination(event, geocodedCoords)
+  const handleDirections = async () => {
+    const target = destination.coords
+      ? `${destination.coords[0]},${destination.coords[1]}`
+      : `${destination.location}, Santa Cruz, CA`
+
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(target)}`
+    setDirectionsUrl(url)
+
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+      await navigator.clipboard.writeText(url)
+      setDirectionsStatus('copied')
+    } catch {
+      setDirectionsStatus('failed')
+    }
+  }
 
   const copyLink = async () => {
     // Share only the site address and event ID, leaving out filters and login data.
@@ -260,17 +278,43 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
           </div>
         )}
 
-        {onGetDirections && event.location?.trim() && (
-          <button
-            type="button"
-            onClick={() => {
-              onGetDirections(event)
-              dialogRef.current?.close()
-            }}
-            className="mt-5 w-full rounded-full bg-[#101840] px-4 py-2.5 text-sm font-bold text-amber-400 transition hover:bg-[#1d296b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840]"
-          >
-            Get Directions
-          </button>
+        {event.location?.trim() && (
+          <div className="mt-5 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={handleDirections}
+              className="w-full rounded-full bg-[#101840] px-4 py-2.5 text-sm font-bold text-amber-400 transition hover:bg-[#1d296b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840]"
+            >
+              Get Directions
+            </button>
+
+            {directionsStatus !== 'idle' && (
+              <div role="status" className="flex flex-col gap-2">
+                <p className="text-center text-sm text-slate-600">
+                  {directionsStatus === 'copied'}
+                </p>
+
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full rounded-full border-2 border-[#101840] bg-white px-4 py-2.5 text-center text-sm font-bold text-[#101840] transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101840]"
+                >
+                  Open in Google Maps
+                </a>
+
+                {directionsStatus === 'failed' && (
+                  <input
+                    type="text"
+                    readOnly
+                    value={directionsUrl}
+                    onFocus={(e) => e.currentTarget.select()}
+                    className="w-full rounded-md border border-slate-300 p-2 text-sm text-slate-700"
+                  />
+                )}
+              </div>
+            )}
+          </div>
         )}
 
       </div>

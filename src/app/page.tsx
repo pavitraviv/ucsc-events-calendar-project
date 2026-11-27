@@ -299,22 +299,6 @@ export default function Home() {
   }
 
 
-  // Handler for getting directions and displaying on the map
-  const [destination, setDestination] = useState<MapDestination | null>(null)
-  const mapSectionRef = useRef<HTMLDivElement>(null)
-
-  const handleGetDirections = (event: CalendarEvent) => {
-    if (!event.location) return
-    const coords =
-      event.latitude != null && event.longitude != null
-        ? ([event.latitude, event.longitude] as [number, number])
-        : findVenue(event.location)
-    setDestination({ title: event.title, location: event.location, coords })
-    setTimeout(() => {
-      mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 100)
-  }
-
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
       <RoleChooser />
@@ -621,7 +605,6 @@ export default function Home() {
               key={selectedEvent.id}
               event={selectedEvent}
               onClose={closeEventDetails}
-              onGetDirections={handleGetDirections}
             />
           )}          
         </div>

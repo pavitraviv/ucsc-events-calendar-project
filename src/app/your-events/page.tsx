@@ -197,6 +197,7 @@ export default function YourEventsPage() {
 
       {selectedEvent && (
         <EventDetails
+          key={selectedEvent.id}
           event={selectedEvent}
           onClose={() => setSelectedEvent(null)}
         />
