@@ -1,18 +1,25 @@
+// app/PageHeader.tsx
 'use client'
 
 import { useState } from 'react'
 import SideMenu from '@/app/SideMenu'
+import ProfileButton from '@/app/ProfileButton'
 import { authClient } from '@/lib/auth-client'
 
-export default function PageHeader() {
+type PageHeaderProps = {
+  /** Optional override, e.g. your-events also treats users with created events as posters */
+  isPoster?: boolean
+}
+
+export default function PageHeader({ isPoster: isPosterOverride }: PageHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { data: session } = authClient.useSession()
-  const isPoster = session?.user.role === 'poster'
+  const isPoster = isPosterOverride ?? session?.user.role === 'poster'
 
   return (
     <>
       <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} isPoster={isPoster} />
-      <header className="bg-[#101840] text-white px-6 py-4 flex items-center shadow-md">
+      <header className="bg-[#101840] text-white px-6 py-4 flex justify-between items-center shadow-md">
         <button
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
@@ -22,9 +29,12 @@ export default function PageHeader() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
-        <h1 className="ml-4 text-2xl font-extrabold tracking-wide text-amber-400">
+
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-wide text-amber-400 font-sans">
           UCSC Events Calendar
         </h1>
+
+        <ProfileButton />
       </header>
     </>
   )
