@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { authClient } from '@/lib/auth-client'
 
-export default function EventInterest({ eventId }: { eventId: string | number }) {
+export default function EventInterest({
+  eventId,
+  onChange,
+}: {
+  eventId: string | number
+  onChange?: (interested: boolean) => void
+}) {
   const { data: session, isPending } = authClient.useSession()
   if (isPending) return <p className="mt-5 text-sm text-slate-500">Checking sign-in...</p>
   if (!session?.user?.id) {
@@ -11,10 +17,22 @@ export default function EventInterest({ eventId }: { eventId: string | number })
   }
 
   // Remount on account/event changes so one account's heart never carries over.
-  return <InterestToggle key={`${session.user.id}:${eventId}`} eventId={eventId} />
+  return (
+    <InterestToggle
+      key={`${session.user.id}:${eventId}`}
+      eventId={eventId}
+      onChange={onChange}
+    />
+  )
 }
 
-function InterestToggle({ eventId }: { eventId: string | number }) {
+function InterestToggle({
+  eventId,
+  onChange,
+}: {
+  eventId: string | number
+  onChange?: (interested: boolean) => void
+}) {
   const [interested, setInterested] = useState<boolean | null>(null)
   const [busy, setBusy] = useState(true)
   const [error, setError] = useState('')
@@ -30,7 +48,10 @@ function InterestToggle({ eventId }: { eventId: string | number }) {
         const response = await fetch(endpoint, { cache: 'no-store', signal: controller.signal })
         if (!response.ok) throw new Error('Unable to load interest. Please retry.')
         const data: { interested: boolean } = await response.json()
-        if (!controller.signal.aborted) setInterested(data.interested)
+        if (!controller.signal.aborted) {
+          setInterested(data.interested)
+          onChange?.(data.interested)
+        }
       } catch {
         if (!controller.signal.aborted) setError('Unable to load interest. Please retry.')
       } finally {
@@ -56,7 +77,10 @@ function InterestToggle({ eventId }: { eventId: string | number }) {
       if (!response.ok) throw new Error('Unable to update interest.')
       const data: { interested: boolean } = await response.json()
       // Update the heart only when the database confirms the change.
-      if (!controller.signal.aborted) setInterested(data.interested)
+      if (!controller.signal.aborted) {
+        setInterested(data.interested)
+        onChange?.(data.interested)
+      }
     } catch {
       if (!controller.signal.aborted) setError('Unable to update interest. Please try again.')
     } finally {

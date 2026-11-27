@@ -20,8 +20,6 @@ import '@fullcalendar/react/themes/classic/palette.css'
 
 // Leaflet Map import
 import "leaflet/dist/leaflet.css";
-import type { MapDestination } from './map/mapView'
-import { findVenue } from '@/lib/venues'
 
 // Dynamically import FullCalendar to prevent SSR hydration errors
 const FullCalendar = dynamic(() => import('@fullcalendar/react'), {
@@ -178,6 +176,34 @@ export default function Home() {
       url.searchParams.delete('event')
       window.history.replaceState(window.history.state, '', url)
     }
+  }
+
+  const [interestedIds, setInterestedIds] = useState<Set<string>>(new Set())
+
+  // Load the IDs of events this account marked as interested.
+  useEffect(() => {
+    if (!session?.user?.id) return
+
+    const controller = new AbortController()
+    fetch('/api/interests', { cache: 'no-store', signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : { ids: [] }))
+      .then((data) => {
+        if (controller.signal.aborted) return
+        setInterestedIds(new Set((data.ids ?? []).map(String)))
+      })
+      .catch(() => {})
+
+    return () => controller.abort()
+  }, [session?.user?.id])
+
+  // Called by the details popup so the calendar heart updates immediately.
+  const handleInterestChange = (eventId: string | number, interested: boolean) => {
+    setInterestedIds((prev) => {
+      const next = new Set(prev)
+      if (interested) next.add(String(eventId))
+      else next.delete(String(eventId))
+      return next
+    })
   }
   
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -565,6 +591,7 @@ export default function Home() {
             events={calendarEvents.map((event) => ({
               id: String(event.id),
               title: event.title,
+              classNames: session && interestedIds.has(String(event.id)) ? ['event-interested'] : [],
               start: event.start_time,
               end: event.end_time ?? undefined,
               extendedProps: {
@@ -574,10 +601,40 @@ export default function Home() {
                 college: event.college, 
                 event_type: event.event_type,
                 food: event.food,
+                interested: Boolean(session && interestedIds.has(String(event.id))),
               },
             }))}
             datesSet={(dateInfo) => {
               setCurrentTitle(dateInfo.view.title)
+            }}
+
+            eventDidMount={(arg) => {
+              const dot = arg.el.firstElementChild as HTMLElement | null
+              if (!dot) return
+
+              if (arg.event.extendedProps.interested) {
+                arg.el.setAttribute('data-interested', 'true')
+                dot.textContent = '♥'
+                const styles: Record<string, string> = {
+                  width: 'auto',
+                  height: 'auto',
+                  background: 'none',
+                  border: '0',
+                  'border-radius': '0',
+                  'box-shadow': 'none',
+                  color: '#f472b6',
+                  'font-size': '0.95em',
+                  'line-height': '1',
+                  'margin-right': '2px',
+                }
+                for (const [prop, value] of Object.entries(styles)) {
+                  dot.style.setProperty(prop, value, 'important')
+                }
+              } else {
+                arg.el.removeAttribute('data-interested')
+                dot.textContent = ''
+                dot.removeAttribute('style')
+              }
             }}
           />
 
@@ -605,6 +662,7 @@ export default function Home() {
               key={selectedEvent.id}
               event={selectedEvent}
               onClose={closeEventDetails}
+              onInterestChange={handleInterestChange}
             />
           )}          
         </div>

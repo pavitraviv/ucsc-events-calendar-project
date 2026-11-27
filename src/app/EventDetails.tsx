@@ -37,7 +37,7 @@ export type CalendarEvent = {
 type Props = {
   event: CalendarEvent
   onClose: () => void
-  onGetDirections?: (event: CalendarEvent) => void
+  onInterestChange?: (eventId: string | number, interested: boolean) => void
 }
 
 function formatDateTime(value: string | null) {
@@ -75,7 +75,7 @@ function getEventDestination(event: CalendarEvent, fallbackCoords: LatLng | null
   }
 }
 
-export default function EventDetails({ event, onClose, onGetDirections }: Props) {
+export default function EventDetails({ event, onClose, onInterestChange }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   // Track copy progress so the popup can show success or a manual-copy option.
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'copied' | 'manual'>('idle')
@@ -239,7 +239,10 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
           </div>
         </dl>
         {/* Interest is an account bookmark; RSVP remains a separate action. */}
-        <EventInterest eventId={event.id} />
+        <EventInterest
+          eventId={event.id}
+          onChange={(value) => onInterestChange?.(event.id, value)}
+        />
         {event.rsvp_enabled && (
           <RsvpSection
             eventId={event.id}
