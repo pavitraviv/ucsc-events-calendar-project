@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import RsvpSection from '@/app/RsvpSection'
+import EventInterest from '@/app/EventInterest'
 import dynamic from 'next/dynamic'
 import { findVenue, type LatLng } from '@/lib/venues'
 import type { MapDestination } from '@/app/map/mapView'
@@ -237,6 +238,8 @@ export default function EventDetails({ event, onClose, onGetDirections }: Props)
             <dd>{formatDateTime(event.end_time)}</dd>
           </div>
         </dl>
+        {/* Interest is an account bookmark; RSVP remains a separate action. */}
+        <EventInterest eventId={event.id} />
         {event.rsvp_enabled && (
           <RsvpSection
             eventId={event.id}
