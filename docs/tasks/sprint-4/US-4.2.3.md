@@ -1,5 +1,5 @@
 ---
-id: US-4.2.2
+id: US-4.2.3
 story: US-4.2
 sprint: 4
 assignee: Cody
@@ -14,7 +14,7 @@ Serves US-4.2. Posters need a place to see requests for events. This adds an "Ev
 ## Specs
 - The side menu has an "Event Requests" link that goes to `/posterRequests`.
 - The link only shows when the signed-in user's role is `poster`. It does not show for attendees or for signed-out visitors.
-- `SideMenu` takes an optional `isPoster` prop that defaults to `false`. Links marked `posterOnly` are hidden unless it is true. This filtering is done in `src/app/SideMenu.tsx`.
+- `SideMenu` takes an optional `isPoster` prop that defaults to `false`. Links marked `po   sterOnly` are hidden unless it is true. This filtering is done in `src/app/SideMenu.tsx`.
 - The calendar page passes `isPoster` (true when `session.user.role === 'poster'`) to `SideMenu`.
 - Clicking the link closes the menu and opens `/posterRequests`.
 - The `/posterRequests` page shows the shared page header and a content area. For now the content area is a placeholder embedded frame titled "Temp". The page is in `src/app/posterRequests/page.tsx`.
