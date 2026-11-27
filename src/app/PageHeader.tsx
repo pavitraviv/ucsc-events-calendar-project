@@ -1,4 +1,3 @@
-// app/PageHeader.tsx
 'use client'
 
 import { useState } from 'react'
