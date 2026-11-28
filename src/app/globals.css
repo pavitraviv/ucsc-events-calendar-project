@@ -70,9 +70,3 @@ div.fc .fc-toolbar-title {
   align-items: center;
   line-height: 1;
 }
-
-[data-interested="true"] > div:first-child::before {
-  content: '♥';
-  color: #f472b6;
-  font-size: 0.95em;
-}

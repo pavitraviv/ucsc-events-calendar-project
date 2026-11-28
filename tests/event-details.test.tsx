@@ -3,6 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import EventDetails from '@/app/EventDetails'
 
+vi.mock('@/app/EventInterest', () => ({
+  default: () => <div data-testid="event-interest" />,
+}))
+
 const event = {
   id: 'campus event&42', title: 'Campus gathering', description: 'Meet other students',
   location: 'Cowell', start_time: '2026-12-01T18:00:00Z', end_time: null,
@@ -48,11 +52,21 @@ test('US-3.2.1 supports keyboard copying with screen-reader feedback (AC6)', asy
 
 test('US-3.2.1 keeps the directions action alongside copying after merging maps', async () => {
   const user = userEvent.setup()
-  const onGetDirections = vi.fn()
   const onClose = vi.fn()
-  render(<EventDetails event={event} onClose={onClose} onGetDirections={onGetDirections} />)
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+
+  render(<EventDetails event={event} onClose={onClose} />)
   expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument()
+
   await user.click(screen.getByRole('button', { name: 'Get Directions' }))
-  expect(onGetDirections).toHaveBeenCalledWith(event)
-  expect(onClose).toHaveBeenCalled()
+
+  // The Google Maps link is copied, and the dialog stays open with an "Open" link.
+  expect(writeText).toHaveBeenCalledWith(expect.stringContaining('https://www.google.com/maps/dir/'))
+  expect(await screen.findByText('Google Maps link copied!')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Open in Google Maps' })).toHaveAttribute(
+    'href',
+    expect.stringContaining('https://www.google.com/maps/dir/'),
+  )
+  expect(onClose).not.toHaveBeenCalled()
 })

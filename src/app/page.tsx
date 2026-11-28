@@ -591,7 +591,6 @@ export default function Home() {
             events={calendarEvents.map((event) => ({
               id: String(event.id),
               title: event.title,
-              classNames: session && interestedIds.has(String(event.id)) ? ['event-interested'] : [],
               start: event.start_time,
               end: event.end_time ?? undefined,
               extendedProps: {
