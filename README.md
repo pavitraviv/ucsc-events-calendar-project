@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Past Events (US-4.4 task 2)
+
+Open **Menu → Past Events** to browse completed campus events, newest first.
+Click a row to open the existing details popup. This page uses the existing
+events table and needs no migration. See the [coding-review walkthrough](docs/tasks/sprint-4/US-4.4.2.md).
+
 ## Event details
 
 Click an event in either the month or week calendar to see its title,
@@ -74,6 +80,13 @@ data service and placeholder settings, so no Supabase credentials are needed
 and no team data is changed. Stop any existing server on those ports first.
 Testing real saved events requires `SUPABASE_URL` and
 `SUPABASE_SERVICE_ROLE_KEY` in your local environment.
+
+## Event interest hearts (US-4.4 task 1)
+
+Signed-in users can save or remove interest from event details, independently
+of RSVP. Before using hearts, run
+`supabase/migrations/202611270001_event_interests.sql` once in Supabase, unless
+already applied. See [setup and the coding-review walkthrough](docs/tasks/sprint-4/US-4.4.1.md).
 
 ## Learn More
 

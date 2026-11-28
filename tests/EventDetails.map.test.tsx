@@ -7,6 +7,10 @@ vi.mock('@/app/RsvpSection', () => ({
   default: () => <div data-testid="rsvp-section" />,
 }))
 
+vi.mock('@/app/EventInterest', () => ({
+  default: () => <div data-testid="event-interest" />,
+}))
+
 // Capture the destination prop passed to MapView so we can assert pin coordinates
 const mapViewSpy = vi.fn()
 
@@ -57,11 +61,7 @@ describe('EventDetails map placement and location pin accuracy', () => {
 
   it('2. renders the map inside the event details pop-up between Copy link and Get Directions', async () => {
     render(
-      <EventDetails
-        event={baseEvent}
-        onClose={vi.fn()}
-        onGetDirections={vi.fn()}
-      />
+      <EventDetails event={baseEvent} onClose={vi.fn()}/>
     )
 
     const dialog = screen.getByRole('dialog')
