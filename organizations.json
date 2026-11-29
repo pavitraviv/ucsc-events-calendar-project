@@ -1,0 +1,926 @@
+[
+  {
+    "name": "8th Rank Society",
+    "description": "8th Rank Society: UC Santa Cruz Women’s Chess Club is a student-led community that supports women and allies of all levels within chess.",
+    "instagram_url": "https://www.instagram.com/8thrankchess.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "A Counter Space",
+    "description": "An organization dedicated to supporting gender minorities in physics. We strive to support and build community in our members.",
+    "instagram_url": "https://www.instagram.com/acs_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Acquire A Cappella",
+    "description": "Established in 2007, Acquire A Cappella is the punniest A cappella group on the UC Santa Cruz campus! We’re a tight-knit musical family united by harmonies, humor, and a shared love of performance.",
+    "instagram_url": "https://www.instagram.com/acquireacappella/",
+    "status": "active"
+  },
+  {
+    "name": "Alay",
+    "description": "Alay is the self-expression aspect housed under Bayanihan and Student Media Organization. We foster a community welcome to students of all backgrounds to create art and explore their identities, culiminatin a puprint anthology of community artworks every year.",
+    "instagram_url": "https://www.instagram.com/alay.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Alpha Epsilon Pi (AEPi)",
+    "description": "Alpha Epsilon Pi (AEPi) is the world’s Jewish college fraternity, operating chapters on more than 150 college campuses in four countries. We are a social fraternity that aims to uplift and develop young men into future leaders through brotherhood, philanthropy, and community service.",
+    "instagram_url": "https://www.instagram.com/aepi.ucsc/",
+    "status": "probation"
+  },
+  {
+    "name": "alpha Kappa Delta Phi (aKDPhi)",
+    "description": "alpha Kappa Delta Phi is an international Asian-interest sorority with 60+ chapters. We have dedicated ourselves to upholding and exemplifying our pillars of scholarship, leadership, service, asian awareness, and sisterhood",
+    "instagram_url": "https://www.instagram.com/ucsc_akdphi/",
+    "status": "probation"
+  },
+  {
+    "name": "Alpha Kappa Psi",
+    "description": "The oldest and largest professional business fraternity in the world, open to all majors.",
+    "instagram_url": "https://www.instagram.com/ucscakpsi/",
+    "status": "active"
+  },
+  {
+    "name": "Alpha Phi Omega",
+    "description": "This organization is a group of community service, leadership and friendship where members provide most nonprofits and other organizations with support and help in societally contributing efforts.",
+    "instagram_url": "https://www.instagram.com/apo_ucsc",
+    "status": "probation"
+  },
+  {
+    "name": "Alpha Psi",
+    "description": "We are a sorority/fraternity",
+    "instagram_url": "https://www.instagram.com/ucscalphapsi/",
+    "status": "active"
+  },
+  {
+    "name": "American Medical Student Association (AMSA)",
+    "description": "Professional club for pre-med and pre-health students at UCSC",
+    "instagram_url": "https://www.instagram.com/amsaucsc",
+    "status": "active"
+  },
+  {
+    "name": "American Red Cross Association at UCSC (ARCA)",
+    "description": "We are here to assist the school and the American Red Cross in instituting, encouraging, unifying, and executing projects and services in cooperation with the Santa Cruz Region Chapter.",
+    "instagram_url": "https://www.instagram.com/ucscredcross/",
+    "status": "active"
+  },
+  {
+    "name": "Applied Psychology & Social Sciences",
+    "description": "The mission of the APC is to connect undergraduate students with professionals, graduate students, and peers to explore career paths available with a psych degree. This club aims to make information regarding careers, graduate school, and other opportunities",
+    "instagram_url": "https://www.instagram.com/ucsc.apss",
+    "status": "active"
+  },
+  {
+    "name": "Art from the Heart",
+    "description": "Art from the Heart is a volunteering service organization that provides a creative space for students to come together and make arts and crafts projects to donate to local healthcare facilities.",
+    "instagram_url": "https://www.instagram.com/artfromtheheartucsc",
+    "status": "active"
+  },
+  {
+    "name": "Asian American Christian Fellowship (AACF)",
+    "description": "We are a Christian fellowship at UC Santa Cruz dedicated to reaching our campus with the life-changing message of Jesus Christ. Our ministry includes Large Group Gatherings with messages from guest pastors, Small Group Discussions, Discipleship, Worship, Prayer.",
+    "instagram_url": "https://www.instagram.com/aacfucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Asian Pacific Islander Student Alliance (APISA)",
+    "description": "The Asian Pacific Islander Student Alliance (APISA) emphasizes unity and empowerment through celebrating the diverse cultures and customs of the AA/PI (Asian/Pacific Islander) communities in higher education and beyond.",
+    "instagram_url": "https://www.instagram.com/apisa.slugs/",
+    "status": "active"
+  },
+  {
+    "name": "Aspiring Physician Assistant’s Association",
+    "description": "Committed to educating pre-PA students about their future health profession by organizing activities and providing mentorship support.",
+    "instagram_url": "https://www.instagram.com/ucsc_apaa/",
+    "status": "active"
+  },
+  {
+    "name": "Association for Computing Machinery – Women at UCSC (ACM-W)",
+    "description": "ACM-W is a community for women and non-binary individuals interested/passionate about computing to learn new skills and network with like-minded people.",
+    "instagram_url": "https://www.instagram.com/acmw.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Banana Wugs Lingusitics Club",
+    "description": "The Banana Wugs Linguistics Club (BWLC) is a community focused organization that strives to connect students from all majors who share a passion for linguistics and languages. We are primarily a social club with an academic interest.",
+    "instagram_url": "https://www.instagram.com/ucscbananawugs",
+    "status": "active"
+  },
+  {
+    "name": "Bangladeshi Student Association",
+    "description": "A club to celebrate and share the culture of Bangladesh.",
+    "instagram_url": "https://www.instagram.com/bsacruz/",
+    "status": "active"
+  },
+  {
+    "name": "Bayanihan",
+    "description": "Bayanihan is the Filipino Student Association on campus, housing 12 different aspects: Activities, Alay, A Step Forward, Digital & Social Media, Haluan Hip Hop Dance Troupe, Isang Himig, Itayo, Kuya-Ate Mentorship Program, Kasama Ballroom Dance Troupe, People Power, and Pipinx Historical Diaglogue",
+    "instagram_url": "https://www.instagram.com/bayanihan.santacruz",
+    "status": "active"
+  },
+  {
+    "name": "Bhagat Puran Singh Health Intiative",
+    "description": null,
+    "instagram_url": "https://www.instagram.com/ucscbpshi",
+    "status": "active"
+  },
+  {
+    "name": "Bhakti Yoga Club (FKA BEATS)",
+    "description": "A community that shares and deepens the understanding of spirituality through the timeless wisdom found in the literature.",
+    "instagram_url": "https://www.instagram.com/ucscbpshi",
+    "status": "active"
+  },
+  {
+    "name": "Bioethics Club",
+    "description": "UCSC Bioethics is the premier club at UCSC that bridges STEM and humanities, building ethical frameworks, debating cutting-edge science, and competing nationally. We lead students in exploring bioethical pathways through multiple interdisciplinary facets.",
+    "instagram_url": "https://www.instagram.com/ucscbioethics",
+    "status": "active"
+  },
+  {
+    "name": "Black Student Union (BSU)",
+    "description": "The Black Student Union (BSU) serves as a unifying body for all Black organizations on campus, as well as the Black student body. The BSU also welcomes all individuals who are committed to advancing, supporting, and meaningfully engaging with issues affecting the Black community.",
+    "instagram_url": "https://www.instagram.com/ucscbsu/",
+    "status": "active"
+  },
+  {
+    "name": "Business Economics Academia (BEA)",
+    "description": "Business Economics Academia (BEA) is UCSC’s oldest inclusive club for networking, study groups, social and career-focused workshops, and industry speakers, plus a welcoming community open to all majors!",
+    "instagram_url": "https://www.instagram.com/ucscbea/",
+    "status": "active"
+  },
+  {
+    "name": "Central Americans For Empowerment (CAFE)",
+    "description": "C.A.F.E. (Central Americans For Empowerment) empowers Central American students and all UCSC students by connecting them with the resources they need to navigate Santa Cruz, campus life, and beyond. We create a welcoming, culturally grounded community space.",
+    "instagram_url": "https://www.instagram.com/cafeucsc",
+    "status": "active"
+  },
+  {
+    "name": "Chess Club",
+    "description": "Chess. We also play variants like bughouse, and occasionally hold casual tournaments.",
+    "instagram_url": "https://www.instagram.com/ucscchessclub",
+    "status": "active"
+  },
+  {
+    "name": "Chicanx and Latine Educandose (ChALE)",
+    "description": "ChALE is a needs-based retention program that is designed to respond to the students’ social, academic, and cultural needs with the goal of keeping them retained on campus working towards their path to graduation.",
+    "instagram_url": "https://www.instagram.com/e2.chale/",
+    "status": "active"
+  },
+  {
+    "name": "Chinese Student Association",
+    "description": "The Chinese Student Association is a student organization and resource devoted to promoting unity and empowerment among UCSC students through education and recognition of Asian and Asian American culture, emphasizing Chinese and Chinese Americans.",
+    "instagram_url": "https://www.instagram.com/csa_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Chinese Students and Scholars Association",
+    "description": "CSSA is a student-run organization that brings together Chinese students and scholars at UC Santa Cruz, helps new students adjust to campus life, and shares Chinese culture with the wider UCSC community.",
+    "instagram_url": "https://www.instagram.com/ucsc_cssa/",
+    "status": "active"
+  },
+  {
+    "name": "Chinquapin Literary Magazine",
+    "description": "Chinquapin Literary Magazine began in 1978 and has been creating yearly anthologies of student art and writing ever since. For the past 48 years, we have been run by students of UCSC. Chinquapin is a space for students to learn about the ins and outs of publishing, and to highlight student work.",
+    "instagram_url": "https://www.instagram.com/chinquapinucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Christian Medical and Dental Association (CMDA)",
+    "description": "CMDA educates, encourages, and equips Christian healthcare professionals to glorify God.",
+    "instagram_url": "https://www.instagram.com/cmda_ucsc",
+    "status": "active"
+  },
+  {
+    "name": "Christians on Campus at UCSC (COC)",
+    "description": "A weekly bible study to get into the word of God and encourage one another!",
+    "instagram_url": "https://www.instagram.com/ucscchristians/",
+    "status": "active"
+  },
+  {
+    "name": "Circle K International (CKI)",
+    "description": "Circle K International(CKI) is one of the world’s largest student-led collegiate service organizations. We offer volunteering, leadership development, & fellowship opportunities to meet new friends and positively impact our community.",
+    "instagram_url": "https://www.instagram.com/ucsccki/",
+    "status": "active"
+  },
+  {
+    "name": "City on a Hill Press",
+    "description": "City on a Hill Press is produced by and for UCSC students. Our primary goal is to report and analyze issues affecting the student population and the Santa Cruz community.",
+    "instagram_url": "https://www.instagram.com/chpnow/",
+    "status": "active"
+  },
+  {
+    "name": "Cloud 9 A Cappella",
+    "description": "Cloud 9 is UC Santa Cruz’s original and longest-running a cappella group. Established in 2001, Cloud 9 has been a proud contributor to the world of collegiate a cappella for quite some time. It is our number one goal to make music that connects everyone!",
+    "instagram_url": "https://www.instagram.com/cloud9acappella/",
+    "status": "active"
+  },
+  {
+    "name": "Cognitive Science Student Association (CSSA)",
+    "description": "The Cognitive Science Student Association (CSSA) at UC Santa Cruz connects students interested in the mind, brain, and behavior! Through social events, academic support, and professional development, we build a welcoming community for students to grow!",
+    "instagram_url": "https://www.instagram.com/cssa.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "College Democrats",
+    "description": "We are a student organization that aims to educate students about the United States’ political system and the Democratic Party Platform, register voters on campus and in the community, participate in on and off-campus events and community service activities.",
+    "instagram_url": "https://www.instagram.com/ucsccollegedems/",
+    "status": "active"
+  },
+  {
+    "name": "College Panhellenic Council",
+    "description": "Council composed of members from each of the three Panhellenic sororities on campus that oversee each organization",
+    "instagram_url": "https://www.instagram.com/ucscpanhellenic/",
+    "status": "active"
+  },
+  {
+    "name": "Comedy Joust",
+    "description": "We are a short form improv comedy student organization that attends college improv events, puts on improv shows, and practices improv skills and principles.",
+    "instagram_url": "https://www.instagram.com/comedyjoust/",
+    "status": "active"
+  },
+  {
+    "name": "Community Unified Student Network (CUSN)",
+    "description": "CUSN is a peer program dedicated, but not exclusive to the Asian-American/ Pacific Islander (AA/PI) community at UC Santa Cruz.",
+    "instagram_url": "https://www.instagram.com/cusn.ucsc",
+    "status": "active"
+  },
+  {
+    "name": "Cosplay Club",
+    "description": "The Cosplay Club is dedicated to providing community, support, and resources for students interested in all forms of cosplay! We aim to provide members with a safe space to begin the hobby without judgement and a way to meet other cosplayers through the club!",
+    "instagram_url": "https://www.instagram.com/cosplayclubucsc",
+    "status": "active"
+  },
+  {
+    "name": "Crafty Slugs",
+    "description": "Crafty Slugs is a creative community that brings together students who are interested in all different types of arts and crafts! Anyone is welcome no matter the skill level as we aim to provide a calm and destress-friendly place where students can relax after a long day.",
+    "instagram_url": "https://www.instagram.com/crafty.slugs",
+    "status": "active"
+  },
+  {
+    "name": "Dance Club",
+    "description": "A club where we provide weekly dance workshops in different styles, which are open to all UCSC students",
+    "instagram_url": "https://www.instagram.com/ucscdanceclub/",
+    "status": "active"
+  },
+  {
+    "name": "Delta Sigma Pi",
+    "description": "Pre-Professional Co-ed fraternity focusing on comunity service, brotherhood, and professional development.",
+    "instagram_url": "https://www.instagram.com/ucscdsp/",
+    "status": "active"
+  },
+  {
+    "name": "Education for Sustainable Living Program (ESLP)",
+    "description": "The Education for Sustainable Living Program (ESLP) is a student-led organization committed to empowering students to take action in the climate crisis. Our program creates collaborative learning environments through UCSC-accredited courses for students.",
+    "instagram_url": "https://www.instagram.com/enviroslug/",
+    "status": "active"
+  },
+  {
+    "name": "Emergency Medical Slugs (EMS)",
+    "description": "EMSlugs is a student-run organization focused on emergency medicine, basic life support skills, and provides clinical volunteer opportunities at no cost for any undergraduate seeking experience.",
+    "instagram_url": "https://www.instagram.com/emslugs_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "End Overdose at UC Santa Cruz",
+    "description": "End Overdose at UCSC works to educate our community with the knowledge and tools needed to recognize and respond to opioid overdoses. We provide free naloxone and fentanyl test strips, helping ensure that everyone has access to the resources to save a life.",
+    "instagram_url": "https://www.instagram.com/endoverdose.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Estudiantes Oaxaqueños de Ahora (EODA)",
+    "description": "Our aim is to build an encouraging and supportive community for Oaxacan students and allies that promotes unity, cultural awareness, and academic success. We welcome students of all backgrounds, especially Indigenous Latine students who are interested in education.",
+    "instagram_url": "https://www.instagram.com/eodaucsc/",
+    "status": "active"
+  },
+  {
+    "name": "EyeCandy Film Journal",
+    "description": "EyeCandy Film Journal is an annually released student-run publication that is devoted to highlighting students passions of film, television, and visual media.",
+    "instagram_url": "https://www.instagram.com/eyecandyfilmjournal/",
+    "status": "active"
+  },
+  {
+    "name": "Film Production Coalition (FPC)",
+    "description": "An organization dedicated to collaboratively making short films every quarter in small production groups, in a variety of genres. We don’t require any experience and are committed to teaching members all aspects of film production from start to finish.",
+    "instagram_url": "https://www.instagram.com/filmproductioncoalition/",
+    "status": "active"
+  },
+  {
+    "name": "Fishrap Live!",
+    "description": "We are UCSC’s first and only satire newspaper! We publish satire articles, funny opinion pieces and creative comic! We papers publish bi-quarterly!",
+    "instagram_url": "https://www.instagram.com/fishraplive/",
+    "status": "active"
+  },
+  {
+    "name": "Friends of Medicine",
+    "description": "Friends of Medicine is a prehealth club dedicated to creating a supportive and informational community. The club aims to educate members on prehealth careers, as well as support patients and healthcare workers alike.",
+    "instagram_url": "https://www.instagram.com/ucsc_fom/",
+    "status": "active"
+  },
+  {
+    "name": "Fruitcake Magazine",
+    "description": "Fruitcake Magazine is devoted to the creation and celebration of visual art forms, allowing artists of all levels of experience to express themselves and share their perspectives through the media of comics, cartoons, drawings, doodles, visual narratives, graphic stories",
+    "instagram_url": null,
+    "status": "active"
+  },
+  {
+    "name": "Game Design & Art Collaborations",
+    "description": "A student-run game development club at UCSC dedicated to all things game-development! We teach several multidisciplinary workshops, host game jams, community events, career fairs, fieldtrips, and run a large studio simulation to develop one large game each year.",
+    "instagram_url": "https://www.instagram.com/gdacollab",
+    "status": "active"
+  },
+  {
+    "name": "Gamma Phi Beta (GPhi)",
+    "description": "The UCSC Chapter of Gamma Phi Beta builds confident women of character. Our mission is to inspire the highest type of womanhood, guided by our symbols, the crescent moon and pinkcarnation, and our core values of Love, Labor, Learning, and Loyalty.",
+    "instagram_url": "https://www.instagram.com/ucscgammaphibeta/",
+    "status": "active"
+  },
+  {
+    "name": "Glocal Strategy Politics",
+    "description": "Global Strategy Politics (GPS) Club gives weekly geopolitical updates on the world and discusses them. Additionally we discuss ideas on government and reforming system so that we may better the systems we live in. Our organization is open to all who are interested!",
+    "instagram_url": "https://www.instagram.com/ucscgps",
+    "status": "active"
+  },
+  {
+    "name": "Google Developer Group on Campus UCSC",
+    "description": "Google Developer Group on Campus at UC Santa Cruz’s goal is to bridge the gap between theory and practice in computer science in a supportive and inclusive environment. We provide industry relevant technical workshops, resource panels, and project experience.",
+    "instagram_url": "https://www.instagram.com/gdgc_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Grupo Folklorico Los Mejicas",
+    "description": "Grupo Folklórico Los Mejicas is a student-led cultural group. Our goal is to educate folks about Mexico’s history through a variety of folklore dance repertoires. We celebrate our culture through dance, providing a positive space that fosters student retention.",
+    "instagram_url": "https://www.instagram.com/losmejicas/",
+    "status": "active"
+  },
+  {
+    "name": "Haluan Hip Hop Dance Troupe",
+    "description": "Haluan, translating to “of mixed nature” in Tagalog, is an audition based hip hop dance team housed under Bayanihan. We perform and host on campus events while simultaneously working to build a community where UCSC students can grow!",
+    "instagram_url": "https://www.instagram.com/haluanhiphop/",
+    "status": "active"
+  },
+  {
+    "name": "Han Chinese Traditional Clothing",
+    "description": "Han Chinese Traditional Clothing aims to promote the beauty of traditional Hanfu culture. Our organization strives to create a welcoming community where members can learn and experience Hanfu together.",
+    "instagram_url": "https://www.instagram.com/hanchinesetraditionalclothing",
+    "status": "active"
+  },
+  {
+    "name": "Hellenic Student Association",
+    "description": "We want to bring students together and share Greek culture and identity, creating a community that can grow and flourish. We hope to create a group of students who can relate to one another and celebrate their heritage.",
+    "instagram_url": "https://www.instagram.com/greek_slugs",
+    "status": "active"
+  },
+  {
+    "name": "Hermanas Unidas (HaU)",
+    "description": "The purpose of this organization shall be to provide undergraduate, graduate, and professional resources and leadership opportunities for predominantly Chicana/Latina college students and alumni by participating in and organizing community service, collegial",
+    "instagram_url": "https://www.instagram.com/haudeucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Hermanes De UCSC",
+    "description": "Hermanes De UCSC is a Latine but not latine exclusive organization based on 3 pillars believed to retain, empower and educate our members in an often unwelcoming space at UCSC. 1)Academic Excellence, 2)Community Engagement, and 3)Social networking",
+    "instagram_url": "https://www.instagram.com/hermanesdeucsc",
+    "status": "active"
+  },
+  {
+    "name": "Human Force Five",
+    "description": "Long Form Improv Troupe.",
+    "instagram_url": "https://www.instagram.com/hforcefive",
+    "status": "active"
+  },
+  {
+    "name": "Indian Student Association (ISA)",
+    "description": "The UCSC Indian Student Association (ISA) is a student-led organization that celebrates Indian culture and brings together students through social, cultural, and community-building events. ISA provides a welcoming space for students to connect, celebrate traditions, and feel a sense of belonging.",
+    "instagram_url": "https://www.instagram.com/ucsc_isa/",
+    "status": "active"
+  },
+  {
+    "name": "Inter-Greek Council (IGC)",
+    "description": "A governing council that is typically comprised of five elected official officers and at least one representative from each of our Greek letter Organizations.",
+    "instagram_url": "https://www.instagram.com/ucscigc/",
+    "status": "active"
+  },
+  {
+    "name": "Investment Banking Academy",
+    "description": "UCSC Investment Banking Academy is a high finance club for students interested in pursuing a career in a finance-related field.",
+    "instagram_url": "https://www.instagram.com/ucsciba/",
+    "status": "active"
+  },
+  {
+    "name": "Isang Himing (IH)",
+    "description": "Isang Himig (“one melody”) is a non-competitive, acapella group housed under Bayanihan, the Filipino student association on campus. We welcome students of all ethnic backgrounds and musical levels while celebrating Filipino culture.",
+    "instagram_url": "https://www.instagram.com/isanghimig/",
+    "status": "active"
+  },
+  {
+    "name": "Japanese Student Association (JSA)",
+    "description": "The Japanese Student Association is a student organization that creates cultural awareness, appreciation and community engagement through traditional events and celebrations.",
+    "instagram_url": "https://www.instagram.com/ucsc_jsa/",
+    "status": "active"
+  },
+  {
+    "name": "Jewish Student Union",
+    "description": "A safe and welcoming space for Jewish students at UCSC to connect and celebrate Jewish culture and traditions.",
+    "instagram_url": "https://www.instagram.com/jsu_ucsc",
+    "status": "active"
+  },
+  {
+    "name": "JK Family Kazoku Gajok",
+    "description": "JK Family Kazoku Gajok is an open style dance team here at UCSC! We host weekly workshops every wednesday from 8-10pm. We are non audition based, and open to people of all levels and styles.",
+    "instagram_url": "https://www.instagram.com/ucsc_jkfamdance",
+    "status": "active"
+  },
+  {
+    "name": "JStreetUCSC",
+    "description": "JStreetU is a community organization and political advocacy group which aims to bring nuance to our campus conversation on Israel and Palestine and works to change american foreign policy to encourage a just peace.",
+    "instagram_url": "https://www.instagram.com/jstreetucsc",
+    "status": "active"
+  },
+  {
+    "name": "Kahaani",
+    "description": "A Bollywood fusion dance team dedicated to celebrating and expressing South Asian culture and traditions through dance, storytelling, and creative performance.",
+    "instagram_url": "https://www.instagram.com/ucsckahaani",
+    "status": "active"
+  },
+  {
+    "name": "Kappa Alpha Theta (KAT)",
+    "description": "Theta is a sisterhood built upon support, love, and authenticity. Thetas are passionate, driven, and strong, and they stand up for what they believe in. Kappa Alpha Theta is an organization that provides opportunities for members to develop into leaders who uplift",
+    "instagram_url": "https://www.instagram.com/ucsctheta/",
+    "status": "active"
+  },
+  {
+    "name": "Kappa Gamma Delta (KGD)",
+    "description": "A professional sorority dedicated to supporting women interested in pursing careers in healthcare.",
+    "instagram_url": "https://www.instagram.com/ucsckgd/",
+    "status": "active"
+  },
+  {
+    "name": "Kappa Kappa Gamma (KKG)",
+    "description": "Kappa Kappa Gamma is a women’s fraternity founded in 1870 that fosters a strong sense of sisterhood, academic excellence, and personal growth. Eta Mu chapter at UCSC is built on the values of leadership, scholarship, and service, providing members with lifelong friends",
+    "instagram_url": "https://www.instagram.com/ucsckkg/",
+    "status": "active"
+  },
+  {
+    "name": "Kappa Zeta",
+    "description": "Kappa Zeta was founded in October 2003 at the University of California, Santa Cruz, with vision of creating an inclusive, community service-focused sorority centered on individuality, academics, and meaningful connection through sisterhood.",
+    "instagram_url": "https://www.instagram.com/kappazetaucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Kasama Ballroom Dance Troupe",
+    "description": "The Kasama Ballroom Dance Troupe was founded in 2017 as a performing aspect housed under Bayanihan at the University of California, Santa Cruz. Kasama in Tagalog roughly translates to “together”, we — as a team — promote the idea of family, community, culture.",
+    "instagram_url": "https://www.instagram.com/kasama.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Khmer Student Association",
+    "description": "The Khmer Student Association aims to foster an empathetic, conscious, and welcoming community for members and Khmer students. We aim to promote academic success, cultural, awareness, and social engagement.",
+    "instagram_url": "https://www.instagram.com/ksa_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Korean American Student Association (KASA)",
+    "description": "KASA is a student run social and cultural organization that values equality and diversity here at UCSC. They focus on promoting and celebrating Korean culture to students of all backgrounds and provide opportunities to form relationships through their events.",
+    "instagram_url": "https://www.instagram.com/ucsc.kasa/",
+    "status": "active"
+  },
+  {
+    "name": "Kuya Ate Mentorship Program (KAMP)",
+    "description": "KAMP is a student-initiated and student-led retention program that targets, but is not exclusive to, the Pilipinx community.",
+    "instagram_url": "https://www.instagram.com/kamp.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "La Sociedad of Latine Pre-Law students (LaSo)",
+    "description": "LaSo is dedicated to facilitating growth, community-building, and professional/academic development for all our members. In service of these broad goals, LaSo designs programming intended to provide opportunities to meet Latine practitioners, activists, members.",
+    "instagram_url": "https://www.instagram.com/ucsclaso/",
+    "status": "active"
+  },
+  {
+    "name": "Legalese Club",
+    "description": "Creating a community of prospective law students.",
+    "instagram_url": null,
+    "status": "active"
+  },
+  {
+    "name": "Leviathan",
+    "description": "Leviathan Jewish Journal is a medium through which Jewish students and their allies may freely express their voices.",
+    "instagram_url": "https://www.instagram.com/leviathanjewishjournal/",
+    "status": "active"
+  },
+  {
+    "name": "Mariachi Eterno",
+    "description": "Mariachi Eterno is focused on the performance and practice of traditional Mexican music in a collaborative and friendly space.",
+    "instagram_url": "https://www.instagram.com/mariachieterno/",
+    "status": "active"
+  },
+  {
+    "name": "Matchbox Magazine",
+    "description": "We are a student-run magazine that publishes art, literature, music, and more. Our mission is to platform undergraduate underrepresented student voices across the UC system, particularly artists with a diversity of intersectional identities, experiences, and radical vision",
+    "instagram_url": "https://www.instagram.com/matchboxmagazine/",
+    "status": "active"
+  },
+  {
+    "name": "MECha de UCSC",
+    "description": "MEChA de UCSC is a Latiné organization where we uplift and embrace our cultura and historia by emphasizing higher education and advocating around issues in our communities.",
+    "instagram_url": "https://www.instagram.com/mechadeucsc/",
+    "status": "active"
+  },
+  {
+    "name": "MEDLIFE",
+    "description": "Medlife is a medical mission organization where volunteers travel to Latin America and Africa to provide free mobile clinics for communities that don’t have equal acess to healthcare.",
+    "instagram_url": "https://www.instagram.com/medlifeucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Mock Trial at UCSC",
+    "description": "The Mock Trial program at UCSC is designed to help prepare students for law school and beyond by working on a varity of skills including writing and public speaking.",
+    "instagram_url": "https://www.instagram.com/mocktrialatucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Muslim Student Association (MSA)",
+    "description": "The UCSC MSA is a welcoming space where Muslims and allies come together to build and help out the community, grow in faith, and share culture.",
+    "instagram_url": "https://www.instagram.com/ucsc.msa/",
+    "status": "active"
+  },
+  {
+    "name": "National Society of Black Engineers (NSBE)",
+    "description": "National Society of Black Engineers is a Professional and Technical development club for ABC identifying individuals. It is also a space to network, excel academically, succeed professionally, and positively impact their communities.",
+    "instagram_url": "https://www.instagram.com/nsbe.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Newman Catholic Club",
+    "description": "The official Catholic student group at UCSC. We host weekly mass on Sundays evenings at our clubhouse as well as events and trips for our members.",
+    "instagram_url": "https://www.instagram.com/ucscnewman/",
+    "status": "active"
+  },
+  {
+    "name": "Nigerian Student Association",
+    "description": "The purpose of this organization shall be to create an inclusive, educational, and culturally enriching space for all UCSC students who are interested in learning about, celebrating, or connecting with Nigerian cultures, histories, and communities.",
+    "instagram_url": "https://www.instagram.com/nsa.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "On The Spot (OTS)",
+    "description": "On The Spot is a comedy sketch group producing scripted sketches, livestreams, segment media, and social media content. We provide a fun, collaborative space for students of all experience levels to write sketches, work with equipment, and entertain.",
+    "instagram_url": "https://www.instagram.com/onthespot_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Operation Smile",
+    "description": "We are a student-led chapter of Operation Smile, a global nonprofit providing free cleft lip and palate surgeries and care. Our members serve as ambassadors on our campus promoting awareness through education and outreach efforts.",
+    "instagram_url": "https://www.instagram.com/operationsmileucsc",
+    "status": "active"
+  },
+  {
+    "name": "Pagkakaisa Dance Troupe (PDT)",
+    "description": "Pagkakaisa Dance Troupe, or PDT, is a Filipino dance troupe housed under Bayanihan that aims to share the Filipino culture to anyone interested through its multiple folklore dances across the many suites. The dance team is open to all students at UCSC",
+    "instagram_url": "https://www.instagram.com/pdt.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Phi Alpha Delta",
+    "description": "A professional organization that focuses on uniting students pursuing law, offering professional growth and volunteer opportunities in Santa Cruz. Creating a community of support for the next generation of lawyers.",
+    "instagram_url": "https://www.instagram.com/ucscpad/",
+    "status": "active"
+  },
+  {
+    "name": "Planned Parenthood: Generation Action",
+    "description": "Mobilize advocates for reproductive freedom, organize events that raise public awareness about reproductive health and rights, and educate young people about sexual health and safe sex practices.",
+    "instagram_url": "https://www.instagram.com/plannedparenthooducsc/",
+    "status": "active"
+  },
+  {
+    "name": "POPreka",
+    "description": "We are a K-pop dance and social club! Open to all and non-audition based, we hold workshops every two weeks with social events in between. We have performance opportunities every quarter!",
+    "instagram_url": "https://www.instagram.com/poprekaucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Pre-Dental Society",
+    "description": "The Pre-Dental Society helps students explore careers in dentistry through hands-on activities, guest speakers, dental school guidance, networking with professionals, and opportunities for volunteering and shadowing.",
+    "instagram_url": "https://www.instagram.com/ucscpredental",
+    "status": "active"
+  },
+  {
+    "name": "Pre-Med Advisory Program (PAP)",
+    "description": "PAP UCSC is a non-profit, student-led organization dedicated to guiding pre-health students at the University of California, Santa Cruz on their journey into healthcare through targeted meetings and resources.",
+    "instagram_url": "https://www.instagram.com/pap_ucsc",
+    "status": "active"
+  },
+  {
+    "name": "Pre-Optometry Society of UCSC",
+    "description": "To bring pre-optometry students on the UCSC campus together to network, socialize, and gain more resources during their undergraduate path towards the optometry career. We aim to educate the students on not only the application process but how to succeed.",
+    "instagram_url": "https://www.instagram.com/ucscpreopto/",
+    "status": "active"
+  },
+  {
+    "name": "Pre-Pharmacy Student Association",
+    "description": "The PPSA is dedicated to help prepare students for pharmacy school and help explore various career opportunities in pharmaceuticals. Students joining this organization will also gain a better insight and understanding of the pharmacy field.",
+    "instagram_url": null,
+    "status": "active"
+  },
+  {
+    "name": "Pre-Veterinary Club at UCSC",
+    "description": "The Pre-Veterinary Club at UCSC is a community of students interested in veterinary medicine. We focus on supporting our members by providing volunteer and research opportunities.",
+    "instagram_url": "https://www.instagram.com/ucscpreveterinaryclub",
+    "status": "active"
+  },
+  {
+    "name": "Project Rishi",
+    "description": "Project RISHI is a non-profit student organization that stands for Rural India Social and Health Improvement. We aim to identify issues central to our target communities and provide theresources.",
+    "instagram_url": null,
+    "status": "active"
+  },
+  {
+    "name": "Project Smile",
+    "description": "Fighting oral health disparities in Santa Cruz through non profit volunteering, donations, and teach ins to local title one elementary school students",
+    "instagram_url": "https://www.instagram.com/projectsmileucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Pupcycled at UCSC",
+    "description": "Pupcycled at UCSC focuses on up cycling unused clothing into dog toys to minimize clothing waste and protect the environment. As a club, we host events where volunteers craft handmade dog toys from secondhand clothes to donate to local shelters in Santa Cruz",
+    "instagram_url": "https://www.instagram.com/pupcycleducsc/",
+    "status": "active"
+  },
+  {
+    "name": "Quantum Computing",
+    "description": "We are a student-led club focused on bringing awareness to the emerging field of Quantum Computing. We focus on hosting events, speakers, hackathons, and publishing research papers throughout the year. Anyone who is interested in learning is welcome to join!",
+    "instagram_url": "https://www.instagram.com/ucscquantum",
+    "status": "active"
+  },
+  {
+    "name": "Quiz Bowl",
+    "description": "UCSC’s Quiz Bowl team prepares for and competes in academic trivia tournaments. Players compete in teams to answer questions across science, history, literature, the arts, and other areas of study (beliefs, social science, geography, philosophy, pop culture, etc.).",
+    "instagram_url": "https://www.instagram.com/ucsc.quizbowl",
+    "status": "active"
+  },
+  {
+    "name": "Raas Rangeela",
+    "description": "Raas Rangeela is a competitive Raas/Garba dance team at the University of California, Santa Cruz.",
+    "instagram_url": "https://www.instagram.com/raasrangeela",
+    "status": "active"
+  },
+  {
+    "name": "Santa Cruz Fighting Game Community",
+    "description": "We are an organization of people who play fighting games. These include Super Smash Bros, Street Fighter, Guilty Gear and more. We host tournaments and fun gaming sessions as a community.",
+    "instagram_url": "https://www.instagram.com/santacruzfc",
+    "status": "active"
+  },
+  {
+    "name": "Shutterslug",
+    "description": "We teach members the fundamentals of photography and help them express creativity using cameras. We promote networking amongst photographers, learning of new skills, and creative growth as a community.",
+    "instagram_url": "https://www.instagram.com/shutterslugofficial/",
+    "status": "active"
+  },
+  {
+    "name": "Sigma Lambda Beta",
+    "description": "Sigma Lambda Beta is a Latino-based, multicultural fraternity founded in 1986 that promotes brotherhood, scholarship, service, and cultural awareness while developing multicultural leaders on campus.",
+    "instagram_url": "https://www.instagram.com/santacruzbetas/",
+    "status": "active"
+  },
+  {
+    "name": "Sigma Lambda Gamma National Sorority Inc.",
+    "description": "Sigma Lambda Gamma National Sorority, Inc. has evolved into a multicultural sorority that continues to honor that we were originally founded to create a safe space for Latina women on a predominately white campus in the midwest.",
+    "instagram_url": "https://www.instagram.com/ucscgammas/",
+    "status": "active"
+  },
+  {
+    "name": "Sigma Mu Delta",
+    "description": "Sigma Mu Delta is a pre-medical fraternity dedicated to professional development and brotherhood.",
+    "instagram_url": "https://www.instagram.com/ucscsmd/",
+    "status": "active"
+  },
+  {
+    "name": "Sigma Omicron Pi",
+    "description": "Our chapter was founded at the University of California, Santa Cruz (UCSC) in 1995. We are a national Asian-interest sorority that has based our sisterhood on four objectives: Unity, Friendship, Leadership, and Service.",
+    "instagram_url": "https://www.instagram.com/ucscsopi/",
+    "status": "active"
+  },
+  {
+    "name": "Sigma Phi Zeta",
+    "description": "We are an organization that commits to upholding our core pillars and supporting ouruniversity and our community. We devote ourselves to giving back to our community and fostering a safe and caring environment for young adults to prosper.",
+    "instagram_url": "https://www.instagram.com/sigmaphizeta_fraternity/",
+    "status": "suspended"
+  },
+  {
+    "name": "Sigma Pi Alpha Sorority, Inc.",
+    "description": "Sigma Pi Alpha Sorority, Inc. is a Chicana/Latina-based sorority that strives to empower women from all cultures through community service, campus involvement, and sisterhood. We hold our motto, “Mujeres con Cultura, Fuerza, y Hermandad” close to our hearts as it empower us.",
+    "instagram_url": "https://www.instagram.com/ucsantacruzellas",
+    "status": "active"
+  },
+  {
+    "name": "Sikh Student Association",
+    "description": "Club made to get the Sikh Community together at UCSC.",
+    "instagram_url": "https://www.instagram.com/ucsc_ssa/",
+    "status": "active"
+  },
+  {
+    "name": "Slavic Student Association",
+    "description": "We are an organization hoping to connect people of Slavic and Russian-speaking backgrounds by hosting various events that originate from our culture.",
+    "instagram_url": "https://www.instagram.com/ssa_ucsc",
+    "status": "active"
+  },
+  {
+    "name": "Slug Anime & Manga Association",
+    "description": "The Slug Anime and Manga Association (SAMA) is UCSC’s anime club! Our goal is to create a warm, fun space for anybody with an interest in Japanese media. We also aim to promote artists creating inspired original works and host events quarterly where artists can showcase their work!",
+    "instagram_url": "https://www.instagram.com/sluganimeucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Slug Book Club",
+    "description": "Slug Book Club brings together a community of undergraduate students at UCSC who are interested in reading and thoughtful discussion. Members are challenged to engage with a variety of different genres, themes, and authors in a fun and welcoming environment.",
+    "instagram_url": "https://www.instagram.com/slugbookclub/",
+    "status": "active"
+  },
+  {
+    "name": "Slug Fund Investment Group",
+    "description": "We are an educational-student-run club that focuses on investing and finance. We present interactive material on investment philosophy, strategy, and news during our weekly meetings. We also host and facilitate research groups and guest speakers.",
+    "instagram_url": "https://www.instagram.com/ucsc.sfig",
+    "status": "active"
+  },
+  {
+    "name": "Slug Gaming",
+    "description": "Largest Gaming Club and Esports Org on Campus! Community Game nights, weekly computer labs, and other events hosted every quarter! Represents UCSC as a Collegiate force on the national stage in all the major titles!",
+    "instagram_url": "https://www.instagram.com/sluggamingucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Slug Rhythm Game Enthusiasts",
+    "description": "Club for enthusiasts of rhythm games and the culture surrounding it.",
+    "instagram_url": "https://www.instagram.com/ucscsrge",
+    "status": "active"
+  },
+  {
+    "name": "Slug’ n Boots",
+    "description": "Beginner friendly line dancing club",
+    "instagram_url": "https://www.instagram.com/slugnboots/",
+    "status": "active"
+  },
+  {
+    "name": "SlugMUN",
+    "description": "Focusing on law and foreign policy, Model United Nations helps engage through debate and publics peaking. Currently ranked within the top 50 teams in North America, our team travels throughout the country to engage in conferences and hosts our own here at UCSC.",
+    "instagram_url": "https://www.instagram.com/ucscslugmun/",
+    "status": "active"
+  },
+  {
+    "name": "Slugs in Fishnets",
+    "description": "Santa Cruz’s very own Rocky Horror Picture Show shadow cast organization.",
+    "instagram_url": "https://www.instagram.com/slugsinfishnets/",
+    "status": "active"
+  },
+  {
+    "name": "SlugSpeak",
+    "description": "A group of students exploring the art of Voice Work through student projects and an abridged series. Open to all levels of experience!",
+    "instagram_url": "https://www.instagram.com/slugspeakatucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Society of Asian Scientists and Engineers (SASE)",
+    "description": "SASE is a community for asian scientists and engineers to work on professional development through workshops and networking opportunities.",
+    "instagram_url": "https://www.instagram.com/ucscsase/",
+    "status": "active"
+  },
+  {
+    "name": "Society of Physics Students",
+    "description": "SPS at UCSC, for and by physics students, aims to create an academic and social physics community that is welcoming, supportive, and inclusive.",
+    "instagram_url": "https://www.instagram.com/ucscsps/",
+    "status": "active"
+  },
+  {
+    "name": "SOMOS Latinx en medicina",
+    "description": "SOMOS Latinx en Medicina is a student-led organization at UC Santa Cruz dedicated to supporting, empowering, and uplifting Latinx students pursuing careers in healthcare. Our mission is to create accessible opportunities, build community, and increase Latinx representation.",
+    "instagram_url": "https://www.instagram.com/ucsc_slm",
+    "status": "active"
+  },
+  {
+    "name": "South American Student Association (SASA)",
+    "description": "We are a group of students of South American descent looking to foster community between students at UCSC!",
+    "instagram_url": "https://www.instagram.com/sasaucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Student Alliance of Native American and Indigenous Peoples (SANAI)",
+    "description": "SANAI is here to provide a safe, inclusive space for Indigenous peoples of all backgrounds, at a University that was not designed for people like us. We host community-building events, educational teach-ins, and advocate for the interests of Indigneous students.",
+    "instagram_url": "https://www.instagram.com/sanaiucsc",
+    "status": "active"
+  },
+  {
+    "name": "Student Cable Television (SCTV)",
+    "description": "Student Cable Television (SCTV) is a leadership council that represents the broadcast organizations on campus, the Film Production Coalition (FPC) and On The Spot (OTS).",
+    "instagram_url": "https://www.instagram.com/sctv_media/",
+    "status": "active"
+  },
+  {
+    "name": "Student Environmental Center (SEC)",
+    "description": "The Student Environmental Center is a student-run, student-led organization that promotes sustainability and environmental education at UCSC. We were created by students, for students, as a safe space for like-minded, passionate individuals to work collectively on implementing change.",
+    "instagram_url": "https://www.instagram.com/enviroslug/",
+    "status": "active"
+  },
+  {
+    "name": "Student Initiated Outreach (SIO)",
+    "description": "Student initiated outreach program that is under engaging education.",
+    "instagram_url": "https://www.instagram.com/e2.ucsc",
+    "status": "active"
+  },
+  {
+    "name": "Student Organization Leadership (SOL) Council",
+    "description": "Empowering students through organizing & civic engagementAdvocacy • Education • Student Voice",
+    "instagram_url": "https://www.instagram.com/solatucsc",
+    "status": "active"
+  },
+  {
+    "name": "Tabletop Games Association",
+    "description": "The Tabletop Games Association is dedicated to providing a safe and accessible place for UCSC students to meet and play tabletop games.",
+    "instagram_url": "https://www.instagram.com/ucsc.tga",
+    "status": "active"
+  },
+  {
+    "name": "Taiwanese Student Association (TSA)",
+    "description": "The Taiwanese Student Association (TSA) is an organization run by students that seeks to share and promote Taiwanese culture to our campus community. Dedicated to creating a space for both Taiwanese and non-Taiwanese students to learn more about Taiwan.",
+    "instagram_url": "https://www.instagram.com/ucsc_tsa/",
+    "status": "active"
+  },
+  {
+    "name": "Taza Tal",
+    "description": "Taza Tal is UCSC’s premier award-winning South Asian a cappella team. We compete nationally in the ASA circuit and perform at campus events throughout the year, showcasing a blend of South Asian and Western music through vocal arrangements.",
+    "instagram_url": "https://www.instagram.com/officialtazatal/",
+    "status": "active"
+  },
+  {
+    "name": "The Historical Society at UC Santa Cruz",
+    "description": "The Historical Society at UCSC is a place for students interested in history to come together socially and academically. All majors welcome.",
+    "instagram_url": "https://www.instagram.com/historicalsociety_ucsc",
+    "status": "active"
+  },
+  {
+    "name": "The Slug Collective",
+    "description": "UCSC’s official music production club! Connect and collaborate with creative minds across campus at our weekly meetings!",
+    "instagram_url": "https://www.instagram.com/slugcollective",
+    "status": "active"
+  },
+  {
+    "name": "Transgender Student Union",
+    "description": "A club dedicated to the advocacy and well being of Trans students at UCSC",
+    "instagram_url": "https://www.instagram.com/tsu.ucsc",
+    "status": "active"
+  },
+  {
+    "name": "UMOJA",
+    "description": "UMOJA is a student-initiated and student-run retention program dedicated to keeping African/Black identified students here at UC Santa Cruz. Meaning “Unity” in Swahili, UMOJA’s goal is to support the ABC community on campus.",
+    "instagram_url": "https://www.instagram.com/umoja.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Undergraduate Neuroscience Club",
+    "description": "An educational club motivated to foster an environment of like-minded individuals interested in the field of neuroscience, healthcare, and research. We continue to serve as an established community capable of supporting and inspiring students.",
+    "instagram_url": "https://www.instagram.com/ucsc.neuroclub",
+    "status": "active"
+  },
+  {
+    "name": "Universities Allied for Essential Medicines at UCSC (UAEM at UCSC)",
+    "description": "UAEM is a student-led international nonprofit organization that advocates for global health equity, affordable access to life-saving medicines, and responsible licensing of publicly funded university research.",
+    "instagram_url": "https://www.instagram.com/uaem_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Vietnamese Student Association (VSA)",
+    "description": "Founded in 1999, the Vietnamese Student Association at UCSC is a student-led, non-profit organization dedicated to promoting cultural awareness and diversity. VSA aims to develop an appreciation for our own identities, value the diversity of our campus, & find similarities.",
+    "instagram_url": "https://www.instagram.com/ucscvsa/",
+    "status": "active"
+  },
+  {
+    "name": "Women in Business",
+    "description": "Women in Business (WIB) is a student organization dedicated to empowering women and fostering an inclusive community for all students interested in business, finance, entrepreneurship, and related fields. Through professional development",
+    "instagram_url": "https://www.instagram.com/ucscwib/",
+    "status": "active"
+  },
+  {
+    "name": "Women’s Wellness Club",
+    "description": "WWC takes an interdisciplinary approach to discussing women’s overall well-being. We meet twice a month to discuss women’s wellness news from different disciplines, including research, current events, culture, and politics.",
+    "instagram_url": "https://www.instagram.com/wwc.ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Womens and Allies in Law",
+    "description": "We are a pre-law club that empowers women to pursue their passion in law, regardless of its specification. We offer workshops, guest speakers and discussion nights to create a space where students can learn more about law within UCSC and different law schools.",
+    "instagram_url": "https://www.instagram.com/ucscwomeninlaw",
+    "status": "active"
+  },
+  {
+    "name": "World System Builder at UCSC",
+    "description": "WSB Financial Literacy Club brings Wall Street to Main Street by making personal finance practical and accessible through workshops on saving, budgeting, credit, investing, financial planning, and opportunities to learn about financial services licensing.",
+    "instagram_url": "https://www.instagram.com/wsb_ucsc/",
+    "status": "active"
+  },
+  {
+    "name": "Yu-Gi-Oh @ UCSC",
+    "description": "We are a community about all things Yugioh, with a focus on the TCG.",
+    "instagram_url": null,
+    "status": "active"
+  }
+]
