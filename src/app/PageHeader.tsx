@@ -4,6 +4,7 @@ import { useState } from 'react'
 import SideMenu from '@/app/SideMenu'
 import ProfileButton from '@/app/ProfileButton'
 import { authClient } from '@/lib/auth-client'
+import { isPostingAdmin } from '@/lib/posting-admins'
 
 type PageHeaderProps = {
   isPoster?: boolean
@@ -13,10 +14,18 @@ export default function PageHeader({ isPoster: isPosterOverride }: PageHeaderPro
   const [menuOpen, setMenuOpen] = useState(false)
   const { data: session } = authClient.useSession()
   const isPoster = isPosterOverride ?? session?.user.role === 'poster'
+  const isSignedIn = Boolean(session)
+  const isAdmin = isPostingAdmin(session?.user?.email)
 
   return (
     <>
-      <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} isPoster={isPoster} />
+      <SideMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        isPoster={isPoster}
+        isSignedIn={isSignedIn}
+        isAdmin={isAdmin}
+      />
       <header className="bg-[#101840] text-white px-6 py-4 flex justify-between items-center shadow-md">
         <button
           onClick={() => setMenuOpen(true)}
