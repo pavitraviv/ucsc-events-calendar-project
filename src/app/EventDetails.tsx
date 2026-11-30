@@ -297,7 +297,9 @@ export default function EventDetails({ event, onClose, onInterestChange }: Props
             {directionsStatus !== 'idle' && (
               <div role="status" className="flex flex-col gap-2">
                 <p className="text-center text-sm text-slate-600">
-                  {directionsStatus === 'copied'}
+                  {directionsStatus === 'copied'
+                    ? 'Google Maps link copied!'
+                    : 'Copy this link manually.'}
                 </p>
 
                 <a
