@@ -2,28 +2,48 @@
 
 import Link from 'next/link'
 import { useEffect } from 'react'
+import { authClient } from '@/lib/auth-client'
+import { isPostingAdmin } from '@/lib/posting-admins'
 
-type NavLink = { href: string; label: string; posterOnly?: boolean }
+type NavLink = {
+  href: string
+  label: string
+  posterOnly?: boolean
+  authOnly?: boolean
+  viewerOnly?: boolean
+  adminOnly?: boolean
+}
 
 const links: NavLink[] = [
   { href: '/', label: 'Calendar' },
-  { href: '/your-events', label:'Your Events'},
+  { href: '/your-events', label: 'Your Events' },
   { href: '/past-events', label: 'Past Events' },
   { href: '/request', label: 'Request an Event' },
+  { href: '/request-posting', label: 'Request Posting Access', viewerOnly: true },
   { href: '/feedback', label: 'Feedback' },
   { href: '/posterRequests', label: 'Event Requests', posterOnly: true },
+  { href: '/post-req-review', label: 'Review Post Requests', adminOnly: true },
 ]
 
 export default function SideMenu({
   open,
   onClose,
-  isPoster = false,
+  isPoster: isPosterOverride,
+  isSignedIn: isSignedInOverride,
+  isAdmin: isAdminOverride,
 }: {
   open: boolean
   onClose: () => void
   isPoster?: boolean
+  isSignedIn?: boolean
+  isAdmin?: boolean
 }) {
-  // Close with the Escape key
+  const { data: session } = authClient.useSession()
+  const isPoster = isPosterOverride ?? session?.user.role === 'poster'
+  const isSignedIn = isSignedInOverride ?? Boolean(session)
+  const isAdmin = isAdminOverride ?? isPostingAdmin(session?.user?.email)
+  const isViewer = isSignedIn && !isPoster && !isAdmin
+
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -33,11 +53,16 @@ export default function SideMenu({
     return () => document.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
-  const visibleLinks = links.filter((link) => !link.posterOnly || isPoster)
+  const visibleLinks = links.filter((link) => {
+    if (link.viewerOnly) return isViewer
+    if (link.authOnly) return isSignedIn
+    if (link.posterOnly) return isPoster || isAdmin
+    if (link.adminOnly) return isAdmin
+    return true
+  })
 
   return (
     <>
-      {/* Dimmed backdrop */}
       <div
         onClick={onClose}
         className={`fixed inset-0 bg-black/40 z-[1000] transition-opacity duration-200 ${
@@ -45,7 +70,6 @@ export default function SideMenu({
         }`}
       />
 
-      {/* Drawer */}
       <nav
         aria-label="Main menu"
         aria-hidden={!open}
