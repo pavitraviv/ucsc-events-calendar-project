@@ -15,7 +15,7 @@ export default function RequestPage() {
     setStatus('submitting')
     setErrorMessage('')
     try {
-      const res = await fetch('/api/event-requests', {
+      const res = await fetch('/api/requests', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ description, event_type: eventType }),
