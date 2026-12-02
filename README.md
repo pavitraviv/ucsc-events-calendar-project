@@ -1,104 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UCSC Events Calendar
 
-## Getting Started
+A website where UCSC students can find campus events in one calendar, filter them, get directions on a map, RSVP, share events, and mark events they are interested in. Approved campus organizations ("posters") can create and manage events.
 
-First, run the development server:
+**Team:** Linse Bobadilla, Angelica Marie Manigque, Cody Pham, Pavitra Vivekanandan, Ranvir Shergill
+
+## Features
+
+- Month and week calendar of campus events, with an event details popup
+- Filters by college, event type, and provisions
+- Map with directions to the event location (Leaflet)
+- Request form to ask for an event listing, and a feedback form
+- Sign-in with a UCSC Google account (`@ucsc.edu` only)
+- Poster accounts: organizations request posting access, and an admin approves them
+- RSVPs with optional limits, and a guest list for posters
+- Heart (interested) events, plus Past Events and Your Events pages
+- Shareable event links (`/?event=<event ID>`), no sign-in needed to view
+
+## Tech stack
+
+Next.js (React 19, TypeScript, Tailwind CSS), FullCalendar, Leaflet, Supabase (events, RSVPs, organizations), Better Auth with PostgreSQL (accounts and sessions), Vitest and Playwright for tests.
+
+## Requirements
+
+- Node.js 20 or newer and npm
+- A Supabase project (database for events and related tables)
+- A PostgreSQL database for Better Auth (`DATABASE_URL`)
+- A Google OAuth client (for UCSC sign-in)
+
+## Installation
+
+```bash
+git clone https://github.com/libobadi/ucsc-events-calendar.git
+cd ucsc-events-calendar
+git checkout release
+npm ci
+```
+
+## Configuration
+
+Create a file named `.env.local` in the project root (it is git-ignored, so secrets are never committed):
+
+```
+SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+DATABASE_URL=postgres://...
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+BETTER_AUTH_SECRET=...
+BETTER_AUTH_URL=http://localhost:3000
+```
+
+Database setup:
+
+1. Create the tables used by the app in Supabase: `events`, `rsvps`, `event_requests`, `flyers`, `poster_requests`, `organizations`, `organization_contacts`, and `event_interests`.
+2. Run `supabase/migrations/202611270001_event_interests.sql` once in the Supabase SQL editor to create `event_interests`.
+3. Load the student organization list: `node --env-file=.env.local scripts/load-orgs.mjs` (reads `organizations.json`; safe to re-run).
+
+## Running the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. For a production build, run `npm run build` and then `npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Try it without a database or login:** with `npm run dev` running, open http://localhost:3000/preview to click a sample event and see the details popup. These sample events are development-only and are not saved.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Past Events (US-4.4 task 2)
-
-Open **Menu → Past Events** to browse completed campus events, newest first.
-Click a row to open the existing details popup. This page uses the existing
-events table and needs no migration. See the [coding-review walkthrough](docs/tasks/sprint-4/US-4.4.2.md).
-
-## Event details
-
-Click an event in either the month or week calendar to see its title,
-description, location, date, and start/end times. Times use the UCSC campus
-time zone (America/Los_Angeles), including daylight saving time. Missing
-descriptions and locations display a placeholder.
-
-Close the popup using the close button, the Escape key, or by clicking the
-dimmed background. Keyboard focus stays inside the popup while it is open.
-
-To check this feature locally:
-
-During `npm run dev`, the main calendar includes "Test Event: Campus Game Night"
-on November 6, 2026, from 6–8 PM Pacific. You can click it even if the events API
-is unavailable. This sample is not saved to the database or shown in production.
-
-Without database or login settings, run `npm run dev` and open
-http://localhost:3000/preview. Click the sample event to try the same details
-popup used by the calendar. This preview page is only available in development;
-it does not load or save real events.
-
-To test with real calendar events:
-
-1. Run `npm ci` and configure the project's existing database/auth environment variables.
-2. Run `npm run dev` and open http://localhost:3000.
-3. Click an event in both Month and Week views and compare the details with the saved event.
-4. Check an event with no description, an event without an end time, and an event spanning midnight.
-5. Check the close button, Escape, background click, keyboard focus, and a narrow mobile viewport.
-
-## Sharing events
-
-Open a saved event's details and choose **Copy link**. Paste the link into a
-message or social post. Opening or refreshing `/?event=<event ID>` shows that
-event without requiring sign-in. If the browser blocks clipboard access, the
-popup provides a link you can select and copy manually.
-
-Shared links need events saved in Supabase. The development-only sample event
-and `/preview` sample are not saved and do not have working public links.
-Local links work only while your local server is running; use your deployed
-site's links when sharing with others.
-
-Run the task's component and endpoint tests with `npm test`. To run browser
-tests, install Chromium once and then run:
+## Running the tests
 
 ```bash
-npx playwright install chromium
-npm run test:e2e
+npm test                      # unit, component, and API route tests (Vitest)
+npx playwright install chromium   # once
+npm run test:e2e              # browser tests (Playwright)
 ```
 
-Browser tests start local servers on ports 3000 and 4400. They use a local test
-data service and placeholder settings, so no Supabase credentials are needed
-and no team data is changed. Stop any existing server on those ports first.
-Testing real saved events requires `SUPABASE_URL` and
-`SUPABASE_SERVICE_ROLE_KEY` in your local environment.
+The browser tests use a local fake data service on port 4400 and the app on port 3000, so no real Supabase credentials are needed and no real data is changed. Stop anything running on those ports first.
 
-## Event interest hearts (US-4.4 task 1)
+## Project structure
 
-Signed-in users can save or remove interest from event details, independently
-of RSVP. Before using hearts, run
-`supabase/migrations/202611270001_event_interests.sql` once in Supabase, unless
-already applied. See [setup and the coding-review walkthrough](docs/tasks/sprint-4/US-4.4.1.md).
+```
+src/app/          Pages and API routes (calendar, request, feedback, past-events, your-events, posting requests)
+src/lib/          Auth, Supabase client, RSVP logic, role resolution
+scripts/          scrape-orgs.mjs, load-orgs.mjs, promote.mjs
+supabase/         SQL migrations
+tests/            Vitest tests; tests/e2e has Playwright tests
+docs/             Project documentation (see below)
+```
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
+- `docs/scrum/`: release plan, sprint plans, sprint reports, test plan/ report
+- `docs/tasks/`: per-task specs and code-review walkthroughs for each sprint
+- User guide and design documents: see `docs/`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dependencies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All dependencies and versions are listed in `package.json` and locked in `package-lock.json`. Main runtime libraries: next, react, react-dom, @fullcalendar/react, @fullcalendar/interaction, leaflet, react-leaflet, @supabase/supabase-js, better-auth, pg, better-sqlite3, temporal-polyfill.
