@@ -1,100 +1,47 @@
 # UCSC Events Calendar
 
-A website where UCSC students can find campus events in one calendar, filter them, get directions on a map, RSVP, share events, and mark events they are interested in. Approved campus organizations ("posters") can create and manage events.
+A collaborative web application built to help UC Santa Cruz students discover, post, and manage campus events.
 
-**Team:** Linse Bobadilla, Angelica Marie Manigque, Cody Pham, Pavitra Vivekanandan, Ranvir Shergill
+Developed as a team project for **CSE 115A – Introduction to Software Engineering** at UC Santa Cruz.
 
 ## Features
 
-- Month and week calendar of campus events, with an event details popup
-- Filters by college, event type, and provisions
-- Map with directions to the event location (Leaflet)
-- Request form to ask for an event listing, and a feedback form
-- Sign-in with a UCSC Google account (`@ucsc.edu` only)
-- Poster accounts: organizations request posting access, and an admin approves them
-- RSVPs with optional limits, and a guest list for posters
-- Heart (interested) events, plus Past Events and Your Events pages
-- Shareable event links (`/?event=<event ID>`), no sign-in needed to view
+- **Event Discovery:** Browse events posted for the UCSC community.
+- **Event Creation:** Create events and upload event flyers through an event posting form.
+- **Event Management:** Edit and delete events, with ownership checks to ensure users can only modify their own posts.
+- **RSVP System:** Allow event organizers to enable RSVPs, collect student information, and optionally set attendance limits.
+- **Feedback and Event Requests:** Embedded Google Forms allow students to submit feedback and request that events be listed.
 
-## Tech stack
+## My Contributions
 
-Next.js (React 19, TypeScript, Tailwind CSS), FullCalendar, Leaflet, Supabase (events, RSVPs, organizations), Better Auth with PostgreSQL (accounts and sessions), Vitest and Playwright for tests.
+Worked on the following features as part of the development team:
 
-## Requirements
+- **Feedback and Event Request Forms:** Added navigation tabs and integrated embedded Google Forms for user feedback and event listing requests.
+- **Event Posting:** Implemented `EventForm.tsx`, allowing users to create events and upload event flyers.
+- **Event Editing and Deletion:** Implemented event modification and deletion functionality. Added `created_by` ownership checks in PATCH and DELETE API routes to ensure users can only modify or remove their own events.
+- **RSVP Functionality (US-4.3.1):** Implemented optional event RSVPs, collecting students' first names, last names, and 7-digit student IDs. Added configurable attendance limits for event organizers.
+- **Automated Testing:** Added Vitest tests covering both RSVP user stories in a separate pull request, while preserving the team's existing `vitest.config.mts` configuration.
 
-- Node.js 20 or newer and npm
-- A Supabase project (database for events and related tables)
-- A PostgreSQL database for Better Auth (`DATABASE_URL`)
-- A Google OAuth client (for UCSC sign-in)
+## Technologies
 
-## Installation
+- **Frontend:** Next.js, React, TypeScript
+- **Backend:** Next.js API Routes
+- **Database:** Supabase / PostgreSQL
+- **Testing:** Vitest
+- **Version Control:** Git, GitHub
 
-```bash
-git clone https://github.com/libobadi/ucsc-events-calendar.git
-cd ucsc-events-calendar
-git checkout release
-npm ci
-```
+## AI Tools
 
-## Configuration
+Claude was used throughout the development process as an AI-assisted development tool during the project for brainstorming, planning, implementation, debugging, code explanations, and testing. AI-generated suggestions and outputs were reviewed and incorporated as appropriate during development.
 
-Create a file named `.env.local` in the project root (it is git-ignored, so secrets are never committed):
+## Development Process
 
-```
-SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...
-DATABASE_URL=postgres://...
-GOOGLE_CLIENT_ID=...
-GOOGLE_CLIENT_SECRET=...
-BETTER_AUTH_SECRET=...
-BETTER_AUTH_URL=http://localhost:3000
-```
+Developed using Agile/Scrum practices as part of a collaborative software engineering team.
 
-Database setup:
+- Sprint planning and task estimation using Planning Poker.
+- Collaborative feature development and code reviews.
+- User stories and incremental feature implementation.
 
-1. Create the tables used by the app in Supabase: `events`, `rsvps`, `event_requests`, `flyers`, `poster_requests`, `organizations`, `organization_contacts`, and `event_interests`.
-2. Run `supabase/migrations/202611270001_event_interests.sql` once in the Supabase SQL editor to create `event_interests`.
-3. Load the student organization list: `node --env-file=.env.local scripts/load-orgs.mjs` (reads `organizations.json`; safe to re-run).
+## Team Contributions
 
-## Running the app
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000. For a production build, run `npm run build` and then `npm start`.
-
-**Try it without a database or login:** with `npm run dev` running, open http://localhost:3000/preview to click a sample event and see the details popup. These sample events are development-only and are not saved.
-
-## Running the tests
-
-```bash
-npm test                      # unit, component, and API route tests (Vitest)
-npx playwright install chromium   # once
-npm run test:e2e              # browser tests (Playwright)
-```
-
-The browser tests use a local fake data service on port 4400 and the app on port 3000, so no real Supabase credentials are needed and no real data is changed. Stop anything running on those ports first.
-
-## Project structure
-
-```
-src/app/          Pages and API routes (calendar, request, feedback, past-events, your-events, posting requests)
-src/lib/          Auth, Supabase client, RSVP logic, role resolution
-scripts/          scrape-orgs.mjs, load-orgs.mjs, promote.mjs
-supabase/         SQL migrations
-tests/            Vitest tests; tests/e2e has Playwright tests
-docs/             Project documentation (see below)
-```
-
-## Documentation
-
-- `docs/scrum/`: release plan, sprint plans, sprint reports, test plan/ report
-- `docs/tasks/`: per-task specs and code-review walkthroughs for each sprint
-- User guide and design documents: see `docs/`
-
-## Dependencies
-
-All dependencies and versions are listed in `package.json` and locked in `package-lock.json`. Main runtime libraries: next, react, react-dom, @fullcalendar/react, @fullcalendar/interaction, leaflet, react-leaflet, @supabase/supabase-js, better-auth, pg, better-sqlite3, temporal-polyfill.
+This application was developed collaboratively. My contributions focused on event management, RSVP functionality, feedback integration, and automated testing. Other team members contributed major components including user roles, posting modes, Google authentication restricted to UCSC email addresses, and the Supabase/PostgreSQL migration.
